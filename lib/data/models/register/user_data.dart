@@ -1,5 +1,5 @@
 
-class UserRegisteredData {
+class UserData {
   final String email;
   final String password;
   final String name;
@@ -10,7 +10,7 @@ class UserRegisteredData {
   final String updatedAt;
   final int v;
 
-  UserRegisteredData({
+  UserData({
     required this.email,
     required this.password,
     required this.name,
@@ -22,7 +22,7 @@ class UserRegisteredData {
     required this.v,
   });
 
-  UserRegisteredData.fromJson(Map<String, dynamic> json)
+  UserData.fromJson(Map<String, dynamic> json)
       : this(
           name: json['name'],
           email: json['email'],

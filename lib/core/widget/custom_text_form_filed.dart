@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../colors_manger.dart';
+import '../resources/colors_manger.dart';
 
 class CustomTextFormFiled extends StatelessWidget {
   CustomTextFormFiled(

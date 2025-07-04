@@ -1,17 +1,12 @@
-import 'dart:convert';
+import 'package:movie/data/models/register/user_data.dart';
 
-import 'package:movie/authentication/sign_up/data/user_regester_Data.dart';
 class UserRegisterResponse {
   final String message;
-  final String? error;
-  final int? statusCode;
-  final UserRegisteredData? data;
+  final UserData? data;
 
   UserRegisterResponse({
     required this.message,
     this.data,
-    this.statusCode,
-    this.error,
   });
 
   factory UserRegisterResponse.fromJson(Map<String, dynamic> json) {
@@ -21,18 +16,12 @@ class UserRegisterResponse {
     } else if (json['message'] is List) {
       parsedMessage = (json['message'] as List).join('\n');
     }
-    //  else {
-    //   parsedMessage = "User created successfully";
-    // }
 
     return UserRegisterResponse(
       message: parsedMessage,
-      statusCode: json['statusCode'],
-      error: json['error'],
-      data: json['data'] != null ? UserRegisteredData.fromJson(json['data']) : null,
+      data: json['data'] != null ? UserData.fromJson(json['data']) : null,
     );
   }
-
 
 // UserRegisterResponse.fromJson(Map<String, dynamic> json)
 //   : this(
@@ -41,16 +30,4 @@ class UserRegisterResponse {
 //       error: json['error'],
 //       data: json['data'] != null ? UserRegisteredData.fromJson(json['data']) : null,
 //     );
-
-
-
-
-
-
-
-
-
-
-
-
 }

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:movie/config/theme/theme.dart';
-import 'package:movie/core/routes_manger.dart';
+import 'package:movie/core/resources/routes_manger.dart';
 
 class MovieApp extends StatelessWidget {
   const MovieApp({super.key});
@@ -15,7 +15,7 @@ class MovieApp extends StatelessWidget {
       builder: (context, child) {
         return MaterialApp(
           routes: RoutesManger.routes,
-          initialRoute: RoutesManger.signUp,
+          initialRoute: RoutesManger.signIn,
           debugShowCheckedModeBanner: false,
           theme: ThemeManger.light,
           darkTheme: ThemeManger.dark,

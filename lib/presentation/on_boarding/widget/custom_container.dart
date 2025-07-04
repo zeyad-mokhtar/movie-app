@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-import '../../../core/colors_manger.dart';
+import '../../../core/resources/colors_manger.dart';
 import '../../../core/widget/custom_elvated_button.dart';
 
 class CustomContainer extends StatelessWidget {

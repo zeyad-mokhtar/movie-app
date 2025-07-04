@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:movie/core/colors_manger.dart';
+import 'package:movie/core/resources/colors_manger.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class ThemeManger {

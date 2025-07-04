@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:movie/core/assets_manger.dart';
+import 'package:movie/core/resources/assets_manger.dart';
 import 'package:movie/core/widget/custom_elvated_button.dart';
 import 'package:movie/core/widget/custom_text_form_filed.dart';
 

@@ -1,13 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:movie/core/routes_manger.dart';
+import 'package:movie/apis_service/apis_service.dart';
+import 'package:movie/core/resources/routes_manger.dart';
 import 'package:movie/core/widget/custom_elvated_button.dart';
 import 'package:movie/core/widget/custom_text_form_filed.dart';
+import 'package:movie/data/repository_impl/register_repository.dart';
 import 'package:provider/provider.dart';
 
-import '../../../provider/app_provider.dart';
+import '../../../data/source_data_impl/register_source_data_api.dart';
+import '../../../provider/auth_view_model.dart';
 import '../widget/custom_text_button.dart';
-import 'data/user_regester_request.dart';
+import '../../../data/models/register/user_regester_request.dart';
 
 class SignUp extends StatefulWidget {
   const SignUp({super.key});
@@ -24,7 +27,7 @@ class _SignUpState extends State<SignUp> {
   late TextEditingController controllerConfirmPassword;
   late TextEditingController controllerPhone;
 
-  late AppProvider provider;
+  late AuthViewModel myProvider;
 
   @override
   void initState() {
@@ -34,7 +37,9 @@ class _SignUpState extends State<SignUp> {
     controllerPassword = TextEditingController();
     controllerConfirmPassword = TextEditingController();
     controllerPhone = TextEditingController();
-    provider = AppProvider();
+    myProvider = AuthViewModel(
+        resgisterRepository: RegisterRepositoryImpl(
+            dataSource: RegisterSourceDataApiImpl(apisService: ApisService())));
   }
 
   @override
@@ -62,8 +67,8 @@ class _SignUpState extends State<SignUp> {
       body: Padding(
         padding: REdgeInsets.symmetric(horizontal: 16),
         child: ChangeNotifierProvider.value(
-          value: provider,
-          child: Consumer<AppProvider>(
+          value: myProvider,
+          child: Consumer<AuthViewModel>(
             builder: (context, myProvider, child) {
               return Padding(
                 padding: REdgeInsets.symmetric(horizontal: 16),
@@ -153,7 +158,7 @@ class _SignUpState extends State<SignUp> {
     );
   }
 
-  void _onClick()  {
+  void _onClick() {
     UserRegesterRequest request = UserRegesterRequest(
       name: controllerName.text,
       email: controllerEmail.text,
@@ -163,8 +168,6 @@ class _SignUpState extends State<SignUp> {
       avatarId: 2,
     );
 
-     provider.signUp(request,context);
-
-
+    myProvider.signUp(request, context);
   }
 }

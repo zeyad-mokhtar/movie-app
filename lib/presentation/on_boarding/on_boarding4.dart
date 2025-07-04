@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:movie/core/assets_manger.dart';
-import 'package:movie/core/routes_manger.dart';
+import 'package:movie/core/resources/assets_manger.dart';
+import 'package:movie/core/resources/routes_manger.dart';
 import 'package:movie/presentation/on_boarding/widget/custom_container.dart';
 
 class OnBoarding4 extends StatelessWidget {

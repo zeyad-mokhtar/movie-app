@@ -4,11 +4,12 @@ import 'package:movie/presentation/on_boarding/on_boarding2.dart';
 import 'package:movie/presentation/on_boarding/on_boarding3.dart';
 import 'package:movie/presentation/on_boarding/on_boarding6.dart';
 
-import '../authentication/rest_oassword/rest_password.dart';
-import '../authentication/sign_in/signin.dart';
-import '../authentication/sign_up/signup.dart';
-import '../presentation/on_boarding/on_boarding4.dart';
-import '../presentation/on_boarding/on_boarding5.dart';
+import '../../presentation/authentication/rest_oassword/rest_password.dart';
+import '../../presentation/authentication/sign_in/signin.dart';
+import '../../presentation/authentication/sign_up/signup.dart';
+import '../../presentation/main_layout/main_layout.dart';
+import '../../presentation/on_boarding/on_boarding4.dart';
+import '../../presentation/on_boarding/on_boarding5.dart';
 
 class RoutesManger {
   static String onBoarding1 = '/onBoarding1';
@@ -20,6 +21,7 @@ class RoutesManger {
   static String signIn = '/signIn';
   static String signUp = '/signUp';
   static String resrtPassword = '/resrtPassword';
+  static String mainLayOut = '/mainLayOur';
   static Map<String, WidgetBuilder> routes = {
     onBoarding1: (_) => OnBoarding1(),
     onBoarding2: (_) => OnBoarding2(),
@@ -30,5 +32,6 @@ class RoutesManger {
     signIn: (_) => SignIn(),
     signUp: (_) => SignUp(),
     resrtPassword: (_) => RestPassWard(),
+    mainLayOut: (_) => MainLayout(),
   };
 }
