@@ -3,7 +3,7 @@ import 'package:movie/data/models/register/user_regester_request.dart';
 import 'package:movie/data/models/register/user_regester_response.dart';
 import 'package:movie/data/source_data_concrete/register_source_data.dart';
 
-import '../../apis_service/apis_service.dart';
+import '../apis_service/apis_service.dart';
 
 class RegisterSourceDataApiImpl implements RegisterSourceData {
   ApisService apisService;

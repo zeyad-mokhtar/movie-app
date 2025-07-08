@@ -3,16 +3,17 @@ import 'dart:developer';
 
 import 'package:dartz/dartz.dart';
 import 'package:http/http.dart' as http;
+import 'package:movie/data/models/Movies.dart';
+import 'package:movie/data/models/movie_data_model_response.dart';
 
 import '../models/login/user_login_request.dart';
 import '../models/login/user_login_response.dart';
 import '../models/register/user_regester_request.dart';
 import '../models/register/user_regester_response.dart';
 
-
-
 class ApisService {
-  static Future<Either<String, UserRegisterResponse>> regesterUser(
+  /// Auth
+  Future<Either<String, UserRegisterResponse>> regesterUser(
       UserRegesterRequest regesterRequest) async {
     const String baseUrl = 'https://route-movie-apis.vercel.app/';
     const String regesterEndPoint = 'auth/register';
@@ -40,7 +41,7 @@ class ApisService {
     }
   }
 
-  static Future<Either<String, UserLoginResponse>> login(
+  Future<Either<String, UserLoginResponse>> login(
       UserLoginRequest loginRequest) async {
     const String baseUrl = 'https://route-movie-apis.vercel.app/';
     const String loginEndPoint = 'auth/login';
@@ -58,6 +59,24 @@ class ApisService {
         return right(userResponse);
       } else {
         return left(userResponse.message!);
+      }
+    } catch (e) {
+      return left(e.toString());
+    }
+  }
+
+  static Future<Either<String, List<MovieDataModel>>> getMovie(
+      {String genre = '', int limit = 20, String sortedby = ''}) async {
+    try {
+      Uri url = Uri.parse(
+          "https://yts.mx/api/v2/list_movies.json?genre=$genre&limit=$limit&sort_by=$sortedby");
+      var response = await http.get(url);
+      var json = jsonDecode(response.body);
+      MovieResponse movieResponse = MovieResponse.fromJson(json);
+      if (response.statusCode == 200) {
+        return right(movieResponse.movies);
+      } else {
+        return left(movieResponse.statusMessage);
       }
     } catch (e) {
       return left(e.toString());

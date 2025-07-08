@@ -6,11 +6,17 @@ class ImagesManger {
   static String onBoarding5 = 'assets/images/on_boarding5.png';
   static String onBoarding6 = 'assets/images/on_boarding6.png';
   static String signInLogo = 'assets/images/logo_signin.png';
-  static String  forgetPassword = 'assets/images/rest_password.png';
+  static String forgetPassword = 'assets/images/rest_password.png';
+  static String availableNow = 'assets/images/Available Now.png';
+  static String watchNow = 'assets/images/Watch Now.png';
+  static String star = 'assets/images/star 1.png';
+  static String movie1917 = 'assets/images/on_boarding6.png';
 }
-class svgManger{
 
+class SvgManger {
   static String google = 'assets/images/🦆 icon _google_.svg';
-
-
+  static String home = 'assets/svg/un_selected_home.svg';
+  static String browse = 'assets/svg/un_selected_browse.svg';
+  static String search = 'assets/svg/un_selected_search.svg';
+  static String profile = 'assets/svg/un_selected_profile.svg';
 }

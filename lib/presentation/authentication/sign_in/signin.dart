@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:movie/apis_service/apis_service.dart';
 import 'package:movie/core/resources/assets_manger.dart';
 import 'package:movie/core/resources/routes_manger.dart';
 import 'package:movie/core/widget/custom_elvated_button.dart';
@@ -10,7 +9,7 @@ import 'package:movie/data/source_data_impl/login_source_data_api.dart';
 import 'package:movie/provider/login_view_model.dart';
 import 'package:provider/provider.dart';
 
-import '../../../provider/auth_view_model.dart';
+import '../../../data/apis_service/apis_service.dart';
 import '../widget/custom_divider.dart';
 import '../widget/custom_text_button.dart';
 import '../../../data/models/login/user_login_request.dart';
@@ -126,7 +125,7 @@ class _SignInState extends State<SignIn> {
                     height: 28.h,
                   ),
                   CustomElvatedButton(
-                      image: svgManger.google,
+                      image: SvgManger.google,
                       title: 'Login With Google',
                       onClick: () {})
                 ],

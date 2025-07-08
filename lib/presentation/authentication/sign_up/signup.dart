@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:movie/apis_service/apis_service.dart';
 import 'package:movie/core/resources/routes_manger.dart';
 import 'package:movie/core/widget/custom_elvated_button.dart';
 import 'package:movie/core/widget/custom_text_form_filed.dart';
 import 'package:movie/data/repository_impl/register_repository.dart';
 import 'package:provider/provider.dart';
 
+import '../../../data/apis_service/apis_service.dart';
 import '../../../data/source_data_impl/register_source_data_api.dart';
 import '../../../provider/auth_view_model.dart';
 import '../widget/custom_text_button.dart';
