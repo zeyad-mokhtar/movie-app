@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:movie/core/resources/assets_manger.dart';
 import 'package:movie/core/resources/routes_manger.dart';
-import 'package:movie/presentation/on_boarding/widget/custom_container.dart';
+import 'package:movie/presentation/on_boarding/widget/custom_buttom_sheet.dart';
 
 class OnBoarding4 extends StatelessWidget {
   const OnBoarding4({super.key});
@@ -30,7 +30,7 @@ class OnBoarding4 extends StatelessWidget {
           ),
           Positioned(
             bottom: 0,
-            child: CustomContainer(
+            child: CustomButtomSheet(
                 title: 'Create Watchlists',
                 discription:
                     'Save movies to your watchlist to keep track of what you want to watch next. Enjoy films in various qualities and genres.',

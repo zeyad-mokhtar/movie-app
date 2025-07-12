@@ -80,9 +80,18 @@ class ThemeManger {
             color: ColorsManger.white,
             fontWeight: FontWeight.bold,
             fontSize: 24.sp),
+        displayLarge: GoogleFonts.roboto(
+            color: ColorsManger.white,
+            fontWeight: FontWeight.bold,
+            fontSize: 24.sp),
         titleMedium: GoogleFonts.inter(
             color: ColorsManger.white,
             fontWeight: FontWeight.w400,
             fontSize: 20.sp),
+        displayMedium: GoogleFonts.roboto(
+          color: ColorsManger.silver,
+          fontSize: 20.sp,
+          fontWeight: FontWeight.bold,
+        )
       ));
 }

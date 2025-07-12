@@ -19,8 +19,10 @@ class Home extends StatefulWidget {
 
 class _HomeState extends State<Home> {
   bool toogle = true;
+  int selectIndex = 0;
+  late HomeViewModel homeViewModel;
   String currentMovieCategory = 'Action';
-  List<String> genreOfMovies = [
+  List<String> genresOfMovies = [
     "Action",
     "Adventure",
     "Animation",
@@ -43,15 +45,15 @@ class _HomeState extends State<Home> {
     "War",
     "Western",
   ];
-  late HomeViewModel homeViewModel;
 
   @override
   void initState() {
     homeViewModel = Provider.of<HomeViewModel>(context, listen: false);
+    // homeViewModel=HomeViewModel();
     homeViewModel.getMovies();
     homeViewModel.getMovieDependOnGenre(
-        genre: genreOfMovies[homeViewModel.categoryIndex]);
-    currentMovieCategory = genreOfMovies[homeViewModel.categoryIndex];
+        genre: genresOfMovies[homeViewModel.categoryIndex]);
+    currentMovieCategory = genresOfMovies[homeViewModel.categoryIndex];
     // TODO: implement initState
     super.initState();
   }
@@ -59,7 +61,7 @@ class _HomeState extends State<Home> {
   @override
   void dispose() {
     homeViewModel.increment();
-    homeViewModel.movieDependOnGenre.clear();
+    // homeViewModel.movieDependOnGenre.clear();
     // TODO: implement dispose
     super.dispose();
   }
@@ -76,8 +78,12 @@ class _HomeState extends State<Home> {
                 child: Stack(
                   children: [
                     Positioned.fill(
-                      child: Image.asset(
-                        ImagesManger.movie1917,
+                      child: Image.network(
+                        homeViewModel.movie.isNotEmpty
+                            ? homeViewModel
+                                    .movie[selectIndex].largeCoverImage ??
+                                ''
+                            : "https://tse4.mm.bing.net/th/id/OIP.VgrCo7BBdIs0PVMbuxToBwHaKe?rs=1&pid=ImgDetMain&o=7&rm=3",
                         fit: BoxFit.fill,
                       ),
                     ),
@@ -108,29 +114,31 @@ class _HomeState extends State<Home> {
                           ),
                           SizedBox(height: 20.h),
                           SizedBox(
-                            height: 300.h,
-                            child: viewModel.isLoading
-                                ? Center(
-                                    child: CircularProgressIndicator(
-                                    color: ColorsManger.white,
-                                  ))
-                                : CarouselSlider.builder(
-                                    itemCount: viewModel.movie.length,
-                                    itemBuilder: (context, index, realIndex) {
-                                      // MovieDataModel movie =
-                                      //     viewModel.movie[index];
-                                      return MovieItem(
-                                        movieDataModel: viewModel.movie[index],
-                                      );
-                                    },
-                                    options: CarouselOptions(
-                                      autoPlay: false,
-                                      enlargeCenterPage: true,
-                                      viewportFraction: 0.55,
-                                      aspectRatio: 1 / 2,
-                                    ),
-                                  ),
-                          ),
+                              height: 300.h,
+                              child: viewModel.isLoading
+                                  ? Center(
+                                      child: CircularProgressIndicator(
+                                      color: ColorsManger.white,
+                                    ))
+                                  : CarouselSlider(
+                                      options: CarouselOptions(
+                                        onPageChanged: (index, reason) {
+                                          setState(() {
+                                            selectIndex = index;
+                                          });
+                                        },
+                                        height: double.infinity,
+                                        enlargeCenterPage: true,
+                                        viewportFraction: 0.62,
+                                        aspectRatio: 1,
+                                      ),
+                                      items: homeViewModel.movie
+                                          .map(
+                                            (movie) => MovieItem(
+                                              movieDataModel: movie,
+                                            ),
+                                          )
+                                          .toList())),
                         ],
                       ),
                     ),
@@ -172,20 +180,19 @@ class _HomeState extends State<Home> {
                   ? SizedBox(
                       height: 250.h,
                       child: viewModel.isLoadingDependOnGenre
-                          ?  Padding(
-                            padding:  REdgeInsets.all(60.0),
-                            child: SizedBox(
-                              width: 40.w,
-                              height: 40.h,
-                              child: CircularProgressIndicator(
-                                color: ColorsManger.white,
-                                strokeWidth: 2.8, // سمك خفيف وأنيق
+                          ? Padding(
+                              padding: REdgeInsets.all(60.0),
+                              child: SizedBox(
+                                width: 25.w,
+                                height: 15.h,
+                                child: CircularProgressIndicator(
+                                  color: ColorsManger.white,
+                                ),
                               ),
-                            ),
-                          )
+                            )
                           : ListView.builder(
                               scrollDirection: Axis.horizontal,
-                              itemCount: 10,
+                              itemCount: viewModel.movieDependOnGenre.length,
                               itemBuilder: (context, index) => Padding(
                                 padding: EdgeInsets.symmetric(horizontal: 8.w),
                                 child: MovieItem(

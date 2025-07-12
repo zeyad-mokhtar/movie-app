@@ -54,7 +54,6 @@ class HomeViewModel extends ChangeNotifier {
     categoryIndex++;
     if (categoryIndex > 19) {
       categoryIndex = 0;
-
     }
   }
 }

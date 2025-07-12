@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:movie/core/resources/assets_manger.dart';
+import 'package:movie/core/resources/colors_manger.dart';
 import 'package:movie/core/resources/routes_manger.dart';
 import 'package:movie/core/widget/custom_elvated_button.dart';
 
@@ -49,7 +50,10 @@ class OnBoarding1 extends StatelessWidget {
                     "Get access to a huge library of movies to suit all tastes. You will surely like it.",
                     style: Theme.of(context).textTheme.labelSmall),
                 SizedBox(height: 24.h),
-                CustomElvatedButton(title: 'Explore Next', onClick: () {
+                CustomElvatedButton(
+                    colorButton: ColorsManger.yellow,
+                    colorTextButton: ColorsManger.dark,
+                    title: 'Explore Next', onClick: () {
                   Navigator.pushNamed(context, RoutesManger.onBoarding2);
                 })
               ],

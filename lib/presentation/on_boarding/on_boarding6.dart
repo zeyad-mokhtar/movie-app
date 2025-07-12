@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:movie/core/resources/assets_manger.dart';
 import 'package:movie/core/resources/routes_manger.dart';
-import 'package:movie/presentation/on_boarding/widget/custom_container.dart';
+import 'package:movie/presentation/on_boarding/widget/custom_buttom_sheet.dart';
 import 'package:provider/provider.dart';
 
 import '../../data/apis_service/apis_service.dart';
@@ -17,32 +17,32 @@ class OnBoarding6 extends StatefulWidget {
 }
 
 class _OnBoarding6State extends State<OnBoarding6> {
-  late LoginSharedPrefsLocalDatasource loginSharedPrefsLocalDatasource;
-  late LoginViewModel loginViewModel;
+  // late LoginSharedPrefsLocalDatasource loginSharedPrefsLocalDatasource;
+  // late LoginViewModel loginViewModel;
   String token='';
   @override
   void initState() {
-    _getToken();
+    // _getToken();
     // loginViewModel=LoginViewModel(
     //   loginUseCase: LoginUseCase(
     //       repository: LoginRepositoryImpl(
     //           loginSourceData:
     //           LoginSourceDataApiImpl(apisService: ApisService()))),
     // );
-    loginViewModel=Provider.of<LoginViewModel>(context);
+    // loginViewModel=Provider.of<LoginViewModel>(context);
 
 
     // TODO: implement initState
     super.initState();
   }
-  Future<void> _getToken() async {
-    loginSharedPrefsLocalDatasource = LoginSharedPrefsLocalDatasource();
-    String result = await loginSharedPrefsLocalDatasource.getToken();
-    setState(() {
-      token = result;
-    });
-
-  }
+  // Future<void> _getToken() async {
+  //   loginSharedPrefsLocalDatasource = LoginSharedPrefsLocalDatasource();
+  //   String result = await loginSharedPrefsLocalDatasource.getToken();
+  //   setState(() {
+  //     token = result;
+  //   });
+  //
+  // }
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -65,23 +65,23 @@ class _OnBoarding6State extends State<OnBoarding6> {
                   Color(0xff2A2C30).withOpacity(1.0)
                 ])),
           ),
-          // Positioned(
-          //   bottom: 0,
-          //   // child: CustomContainer(
-          //   //     title: 'Start Watching Now',
-          //   //     onClickFristButton: () {
-          //   //       token==loginViewModel.token?
-          //   //
-          //   //       Navigator.pushNamed(context, RoutesManger.mainLayOut):
-          //   //       Navigator.pushNamed(context, RoutesManger.signIn);
-          //   //     },
-          //   //     titleInFristButton: 'Finish',
-          //   //   titleInSecoundButton: 'Back',
-          //   //   onClickSecoundButton: (){
-          //   //       Navigator.pop(context);
-          //   //   },
-          //   // ),
-          // )
+          Positioned(
+            bottom: 0,
+            child: CustomButtomSheet(
+                title: 'Start Watching Now',
+                onClickFristButton: () {
+                  // token==loginViewModel.token?
+
+                  // Navigator.pushNamed(context, RoutesManger.mainLayOut):
+                  Navigator.pushNamed(context, RoutesManger.signIn);
+                },
+                titleInFristButton: 'Finish',
+              titleInSecoundButton: 'Back',
+              onClickSecoundButton: (){
+                  Navigator.pop(context);
+              },
+            ),
+          )
         ],
       ),
     );

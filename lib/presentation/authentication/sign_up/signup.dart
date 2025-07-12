@@ -28,6 +28,7 @@ class _SignUpState extends State<SignUp> {
   late TextEditingController controllerPhone;
 
   late AuthViewModel myProvider;
+  final _formKey=GlobalKey<FormState>();
 
   @override
   void initState() {
@@ -73,81 +74,130 @@ class _SignUpState extends State<SignUp> {
               return Padding(
                 padding: REdgeInsets.symmetric(horizontal: 16),
                 child: SingleChildScrollView(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      SizedBox(
-                        height: 120.h,
-                      ),
-                      CustomTextFormFiled(
-                          controller: controllerName,
-                          title: 'Name',
-                          preffixIcon: Icons.account_box_rounded),
-                      SizedBox(
-                        height: 16.h,
-                      ),
-                      CustomTextFormFiled(
-                          controller: controllerEmail,
-                          title: 'Email',
-                          preffixIcon: Icons.email_sharp),
-                      SizedBox(
-                        height: 16.h,
-                      ),
-                      CustomTextFormFiled(
-                        controller: controllerPassword,
-                        title: 'Password',
-                        preffixIcon: Icons.lock,
-                        onClick: myProvider.clickPassword,
-                        isSecure: myProvider.isSecure,
-                        suffixIcon: myProvider.isSecure
-                            ? Icons.visibility_off
-                            : Icons.visibility,
-                      ),
-                      SizedBox(
-                        height: 16.h,
-                      ),
-                      CustomTextFormFiled(
-                        controller: controllerConfirmPassword,
-                        title: 'ConfirmPassword',
-                        preffixIcon: Icons.lock,
-                        onClick: myProvider.clickConfirmPassword,
-                        isSecure: myProvider.confirmPassword,
-                        suffixIcon: myProvider.confirmPassword
-                            ? Icons.visibility_off
-                            : Icons.visibility,
-                      ),
-                      SizedBox(
-                        height: 16.h,
-                      ),
-                      CustomTextFormFiled(
-                        controller: controllerPhone,
-                        title: 'Phone',
-                        preffixIcon: Icons.phone,
-                      ),
-                      SizedBox(
-                        height: 16.h,
-                      ),
-                      CustomElvatedButton(
-                          title: 'Create Account', onClick: _onClick),
-                      SizedBox(
-                        height: 17.h,
-                      ),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Text(
-                            'Already Have Account?',
-                            style: Theme.of(context).textTheme.titleSmall,
-                          ),
-                          CustomTextButton(
-                            title: 'login',
-                            onClick: () {
-                              Navigator.pushNamed(context, RoutesManger.signIn);
+                  child: Form(
+                    key: _formKey,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        SizedBox(
+                          height: 120.h,
+                        ),
+                        CustomTextFormFiled(
+                          validate: (value) {
+                            if(value!.length<3){
+                              return 'name must be longer than 3 chractars';
+                            }
+                          },
+                            controller: controllerName,
+                            title: 'Name',
+                            preffixIcon: Icons.account_box_rounded),
+                        SizedBox(
+                          height: 16.h,
+                        ),
+                        CustomTextFormFiled(
+                            validate: (value) {
+                              if (value == null || value.isEmpty) {
+                                return ' email required';
+                              }
+                              String pattern =
+                                  r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$';
+                              RegExp regex = RegExp(pattern);
+                              if (!regex.hasMatch(value)) {
+                                return 'The email is invalid';
+                              }
+                              return null;
                             },
-                          )
-                        ],
-                      )
-                    ],
+
+                            controller: controllerEmail,
+                            title: 'Email',
+                            preffixIcon: Icons.email_sharp),
+                        SizedBox(
+                          height: 16.h,
+                        ),
+                        CustomTextFormFiled(
+                          validate: (value) {
+                            if (value == null || value.isEmpty) {
+                              return 'Password required';
+                            }else if(value.length<8){
+                              return 'Password must be strong';
+
+                            }
+
+                          },
+
+                          controller: controllerPassword,
+                          title: 'Password',
+                          preffixIcon: Icons.lock,
+                          onClick: myProvider.clickPassword,
+                          isSecure: myProvider.isSecure,
+                          suffixIcon: myProvider.isSecure
+                              ? Icons.visibility_off
+                              : Icons.visibility,
+                        ),
+                        SizedBox(
+                          height: 16.h,
+                        ),
+                        CustomTextFormFiled(
+                          validate: (value) {
+                            if (value == null || value.isEmpty) {
+                              return 'ConfirmPassword required';
+                            }else if(value.length<8){
+                              return 'ConfirmPassword must be strong';
+
+                            }
+
+                          },
+                          controller: controllerConfirmPassword,
+                          title: 'ConfirmPassword',
+                          preffixIcon: Icons.lock,
+                          onClick: myProvider.clickConfirmPassword,
+                          isSecure: myProvider.confirmPassword,
+                          suffixIcon: myProvider.confirmPassword
+                              ? Icons.visibility_off
+                              : Icons.visibility,
+                        ),
+                        SizedBox(
+                          height: 16.h,
+                        ),
+                        CustomTextFormFiled(
+                          validate: (value) {
+                            if (value == null || value.isEmpty) {
+                              return 'number Phone required';
+                            } else if (value.length<11) {
+                              return 'invalid number phone';
+                            }
+                            return null;
+
+                          },
+                          controller: controllerPhone,
+                          title: 'Phone',
+                          preffixIcon: Icons.phone,
+                        ),
+                        SizedBox(
+                          height: 16.h,
+                        ),
+                        CustomElvatedButton(
+                            title: 'Create Account', onClick: _onClick),
+                        SizedBox(
+                          height: 17.h,
+                        ),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Text(
+                              'Already Have Account?',
+                              style: Theme.of(context).textTheme.titleSmall,
+                            ),
+                            CustomTextButton(
+                              title: 'login',
+                              onClick: () {
+                                Navigator.pushNamed(context, RoutesManger.signIn);
+                              },
+                            )
+                          ],
+                        )
+                      ],
+                    ),
                   ),
                 ),
               );
@@ -159,15 +209,18 @@ class _SignUpState extends State<SignUp> {
   }
 
   void _onClick() {
-    UserRegesterRequest request = UserRegesterRequest(
-      name: controllerName.text,
-      email: controllerEmail.text,
-      password: controllerPassword.text,
-      confirmPassword: controllerConfirmPassword.text,
-      phone: controllerPhone.text,
-      avatarId: 2,
-    );
+    if(_formKey.currentState!.validate()){
+      UserRegesterRequest request = UserRegesterRequest(
+        name: controllerName.text,
+        email: controllerEmail.text,
+        password: controllerPassword.text,
+        confirmPassword: controllerConfirmPassword.text,
+        phone: controllerPhone.text,
+        avatarId: 2,
+      );
 
-    myProvider.signUp(request, context);
+      myProvider.signUp(request, context);
+    }
+
   }
 }

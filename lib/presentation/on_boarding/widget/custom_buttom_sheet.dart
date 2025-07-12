@@ -4,8 +4,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../core/resources/colors_manger.dart';
 import '../../../core/widget/custom_elvated_button.dart';
 
-class CustomContainer extends StatelessWidget {
-  const CustomContainer({
+class CustomButtomSheet extends StatelessWidget {
+  const CustomButtomSheet({
     super.key,
     required this.title,
      this.discription,

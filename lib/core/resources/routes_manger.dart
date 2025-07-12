@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:movie/presentation/main_layout/tabs/home/movie_details/movie_details.dart';
 import 'package:movie/presentation/on_boarding/on_boarding1.dart';
 import 'package:movie/presentation/on_boarding/on_boarding2.dart';
 import 'package:movie/presentation/on_boarding/on_boarding3.dart';
@@ -22,6 +23,7 @@ class RoutesManger {
   static String signUp = '/signUp';
   static String resrtPassword = '/resrtPassword';
   static String mainLayOut = '/mainLayOur';
+  static String moveDetails = '/moveDetails';
   static Map<String, WidgetBuilder> routes = {
     onBoarding1: (_) => OnBoarding1(),
     onBoarding2: (_) => OnBoarding2(),
@@ -33,5 +35,6 @@ class RoutesManger {
     signUp: (_) => SignUp(),
     resrtPassword: (_) => RestPassWard(),
     mainLayOut: (_) => MainLayout(),
+    moveDetails: (_) => MovieDetails(),
   };
 }

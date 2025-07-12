@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:movie/core/resources/routes_manger.dart';
 import 'package:movie/data/models/Movies.dart';
 
 import '../../../../../core/resources/assets_manger.dart';
@@ -16,12 +17,17 @@ class MovieItem extends StatelessWidget {
       children: [
         ClipRRect(
             borderRadius: BorderRadius.circular(20.r),
-            child: Image.network(
-              movieDataModel?.largeCoverImage ??
-                  'https://mir-s3-cdn-cf.behance.net/project_modules/max_1200/e22ff753131197.596c4c560ae3b.jpg',
-
-
-              fit: BoxFit.cover,
+            child: InkWell(
+              onTap: () {
+                Navigator.pushNamed(context, RoutesManger.moveDetails);
+              },
+              child: Image.network(
+                movieDataModel?.largeCoverImage ??
+                    'https://mir-s3-cdn-cf.behance.net/project_modules/max_1200/e22ff753131197.596c4c560ae3b.jpg',
+              
+              
+                fit: BoxFit.cover,
+              ),
             )),
         Positioned(
           top: 10,

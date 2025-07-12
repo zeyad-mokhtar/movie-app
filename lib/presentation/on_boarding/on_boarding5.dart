@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:movie/core/resources/assets_manger.dart';
 import 'package:movie/core/resources/routes_manger.dart';
-import 'package:movie/presentation/on_boarding/widget/custom_container.dart';
+import 'package:movie/presentation/on_boarding/widget/custom_buttom_sheet.dart';
 
 class OnBoarding5 extends StatelessWidget {
   const OnBoarding5({super.key});
@@ -33,7 +33,7 @@ class OnBoarding5 extends StatelessWidget {
           ),
           Positioned(
             bottom: 0,
-            child: CustomContainer(
+            child: CustomButtomSheet(
                 title: 'Rate, Review, and Learn',
                 discription:
                     "Share your thoughts on the movies you've watched. Dive deep into film details and help others discover great movies with your reviews.",

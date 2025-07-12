@@ -11,6 +11,11 @@ class ImagesManger {
   static String watchNow = 'assets/images/Watch Now.png';
   static String star = 'assets/images/star 1.png';
   static String movie1917 = 'assets/images/on_boarding6.png';
+  static String videoPlay = 'assets/images/videoplay.png';
+  static String favourite = 'assets/images/favourite.png';
+  static String clock = 'assets/images/clock.png';
+  static String starincontainer = 'assets/images/starincontainer.png';
+  static String screenShots = 'assets/images/large-screenshot1.png';
 }
 
 class SvgManger {

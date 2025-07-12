@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:movie/core/resources/assets_manger.dart';
 import 'package:movie/core/resources/routes_manger.dart';
-import 'package:movie/presentation/on_boarding/widget/custom_container.dart';
+import 'package:movie/presentation/on_boarding/widget/custom_buttom_sheet.dart';
 
 class OnBoarding3 extends StatelessWidget {
   const OnBoarding3({super.key});
@@ -33,7 +33,7 @@ class OnBoarding3 extends StatelessWidget {
           ),
           Positioned(
             bottom: 0,
-            child: CustomContainer(
+            child: CustomButtomSheet(
               title: 'Explore All Genres',
               discription:
                   'Discover movies from every genre, in all available qualities. Find something new and exciting to watch every day.',
