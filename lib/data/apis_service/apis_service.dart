@@ -88,7 +88,9 @@ class ApisService {
 
   /// Movie Details
   static Future<Either<String, MovieDetailsModel>> getMovieDetails(
-      {required int movieId,  bool withImage=false, bool withCast=false}) async {
+      {required int movieId,
+      bool withImage = false,
+      bool withCast = false}) async {
     try {
       Uri url = Uri.parse(
           "https://yts.mx/api/v2/movie_details.json?movie_id=$movieId&with_images=$withImage&with_cast=$withCast");
@@ -112,7 +114,7 @@ class ApisService {
     return left('Unexpected error occurred');
   }
 
- static Future<Either<String, List<SimilarMovieModel>>> getMovieSimilar(
+  static Future<Either<String, List<SimilarMovieModel>>> getMovieSimilar(
       int movieId) async {
     try {
       Uri url = Uri.parse(
@@ -135,16 +137,11 @@ class ApisService {
     return left('Unexpected error occurred');
   }
 
-
-
-
-
-
   static Future<Either<String, List<MovieDataModel>>> search(
-      {String query =''}) async {
+      {String query = ''}) async {
     try {
-      Uri url = Uri.parse(
-          "https://yts.mx/api/v2/list_movies.json?query_term=$query");
+      Uri url =
+          Uri.parse("https://yts.mx/api/v2/list_movies.json?query_term=$query");
       var response = await http.get(url);
       var json = jsonDecode(response.body);
       MovieResponse movieResponse = MovieResponse.fromJson(json);
@@ -157,8 +154,4 @@ class ApisService {
       return left(e.toString());
     }
   }
-
-
-
-
 }
