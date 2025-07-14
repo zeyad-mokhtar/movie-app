@@ -2,7 +2,8 @@ import 'dart:developer';
 
 import 'package:flutter/cupertino.dart';
 import 'package:movie/data/apis_service/apis_service.dart';
-import 'package:movie/data/models/Movies.dart';
+
+import '../../data/models/home_tab/movie_data_model.dart';
 
 class HomeViewModel extends ChangeNotifier {
   List<MovieDataModel> movie = [];
@@ -16,17 +17,21 @@ class HomeViewModel extends ChangeNotifier {
   void getMovies() async {
     isLoading = true;
     var result = await ApisService.getMovie(sortedby: 'year', limit: 10);
-    result.fold((error) {
-      isLoading = false;
-      notifyListeners();
-      errorMessage = error;
-    }, (movieList) {
-      isLoading = false;
-      notifyListeners();
-      movie = movieList;
-    });
+    result.fold(
+          (error) {
+        isLoading = false;
+        errorMessage = error;
+        notifyListeners();
+      },
+          (movieList) {
 
-    notifyListeners();
+            isLoading = false;
+        movie = movieList;
+        notifyListeners();
+      },
+    );
+
+
   }
 
   getMovieDependOnGenre({String genre = ''}) async {
@@ -36,18 +41,19 @@ class HomeViewModel extends ChangeNotifier {
       genre: genre,
     );
     result.fold(
-      (error) {
-        isLoadingDependOnGenre=false;
-        notifyListeners();
+          (error) {
+        isLoadingDependOnGenre = false;
         errorMessageDependOnGenre = error;
-      },
-      (listMoviesDependOnGenre) {
-        isLoadingDependOnGenre=false;
         notifyListeners();
+      },
+          (listMoviesDependOnGenre) {
+
+        isLoadingDependOnGenre = false;
         movieDependOnGenre = listMoviesDependOnGenre;
+        notifyListeners();
       },
     );
-    notifyListeners();
+
   }
 
   void increment() {

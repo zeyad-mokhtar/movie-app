@@ -1,10 +1,12 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:movie/core/resources/routes_manger.dart';
-import 'package:movie/data/models/Movies.dart';
 
 import '../../../../../core/resources/assets_manger.dart';
 import '../../../../../core/resources/colors_manger.dart';
+import '../../../../../data/models/home_tab/movie_data_model.dart';
 
 class MovieItem extends StatelessWidget {
   MovieItem({super.key, this.movieDataModel});
@@ -19,13 +21,15 @@ class MovieItem extends StatelessWidget {
             borderRadius: BorderRadius.circular(20.r),
             child: InkWell(
               onTap: () {
-                Navigator.pushNamed(context, RoutesManger.moveDetails);
+                Navigator.pushNamed(
+                  context,
+                  RoutesManger.moveDetails,
+                  arguments: movieDataModel!.id,
+                );
               },
               child: Image.network(
                 movieDataModel?.largeCoverImage ??
                     'https://mir-s3-cdn-cf.behance.net/project_modules/max_1200/e22ff753131197.596c4c560ae3b.jpg',
-              
-              
                 fit: BoxFit.cover,
               ),
             )),

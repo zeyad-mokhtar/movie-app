@@ -3,9 +3,13 @@ import 'dart:developer';
 
 import 'package:dartz/dartz.dart';
 import 'package:http/http.dart' as http;
-import 'package:movie/data/models/Movies.dart';
-import 'package:movie/data/models/movie_data_model_response.dart';
+import 'package:movie/data/models/home_tab/movie_data_model_response.dart';
+import 'package:movie/data/models/movie_details/movie_details_model.dart';
+import 'package:movie/data/models/movie_details/movie_details_reponse.dart';
+import 'package:movie/data/models/movie_suggestions/similar_movie_model.dart';
+import 'package:movie/data/models/movie_suggestions/similar_movie_response.dart';
 
+import '../models/home_tab/movie_data_model.dart';
 import '../models/login/user_login_request.dart';
 import '../models/login/user_login_response.dart';
 import '../models/register/user_regester_request.dart';
@@ -26,8 +30,6 @@ class ApisService {
         },
         body: jsonEncode(regesterRequest.toJson()),
       );
-      // print(response.statusCode);
-      // print(response.body);
 
       var json = jsonDecode(response.body);
       UserRegisterResponse userResponse = UserRegisterResponse.fromJson(json);
@@ -65,6 +67,7 @@ class ApisService {
     }
   }
 
+  /// home tab
   static Future<Either<String, List<MovieDataModel>>> getMovie(
       {String genre = '', int limit = 20, String sortedby = ''}) async {
     try {
@@ -82,4 +85,80 @@ class ApisService {
       return left(e.toString());
     }
   }
+
+  /// Movie Details
+  static Future<Either<String, MovieDetailsModel>> getMovieDetails(
+      {required int movieId,  bool withImage=false, bool withCast=false}) async {
+    try {
+      Uri url = Uri.parse(
+          "https://yts.mx/api/v2/movie_details.json?movie_id=$movieId&with_images=$withImage&with_cast=$withCast");
+      var response = await http.get(url);
+      if (response.statusCode == 200) {
+        var json = jsonDecode(response.body);
+
+        MovieDetailsResponse movieDetailsResponse =
+            MovieDetailsResponse.fromJson(json);
+        if (movieDetailsResponse.status == 'ok' &&
+            movieDetailsResponse.movie != null) {
+          return right(movieDetailsResponse.movie!);
+        } else {
+          return left(movieDetailsResponse.statusMessage);
+        }
+      }
+    } catch (e) {
+      return left(e.toString());
+    }
+
+    return left('Unexpected error occurred');
+  }
+
+ static Future<Either<String, List<SimilarMovieModel>>> getMovieSimilar(
+      int movieId) async {
+    try {
+      Uri url = Uri.parse(
+          "https://yts.mx/api/v2/movie_suggestions.json?movie_id=$movieId");
+      var response = await http.get(url);
+      if (response.statusCode == 200) {
+        var json = jsonDecode(response.body);
+        SimilarMoviesResponse similarMovie =
+            SimilarMoviesResponse.fromJson(json);
+
+        if (similarMovie.status == "ok" && similarMovie.moviesSimlar != null) {
+          return right(similarMovie.moviesSimlar);
+        } else {
+          return left(similarMovie.statusMessage);
+        }
+      }
+    } catch (e) {
+      return left(e.toString());
+    }
+    return left('Unexpected error occurred');
+  }
+
+
+
+
+
+
+  static Future<Either<String, List<MovieDataModel>>> search(
+      {String query =''}) async {
+    try {
+      Uri url = Uri.parse(
+          "https://yts.mx/api/v2/list_movies.json?query_term=$query");
+      var response = await http.get(url);
+      var json = jsonDecode(response.body);
+      MovieResponse movieResponse = MovieResponse.fromJson(json);
+      if (response.statusCode == 200) {
+        return right(movieResponse.movies);
+      } else {
+        return left(movieResponse.statusMessage);
+      }
+    } catch (e) {
+      return left(e.toString());
+    }
+  }
+
+
+
+
 }

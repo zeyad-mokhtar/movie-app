@@ -8,7 +8,6 @@ import 'package:provider/provider.dart';
 
 import '../../../../core/resources/assets_manger.dart';
 import '../../../../core/resources/colors_manger.dart';
-import '../../../../data/models/Movies.dart';
 
 class Home extends StatefulWidget {
   const Home({super.key});

@@ -1,6 +1,7 @@
 
 
-import 'package:movie/data/models/Movies.dart';
+
+import 'movie_data_model.dart';
 
 class MovieResponse {
   final String status;

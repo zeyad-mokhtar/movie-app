@@ -89,7 +89,7 @@ class ThemeManger {
             fontWeight: FontWeight.w400,
             fontSize: 20.sp),
         displayMedium: GoogleFonts.roboto(
-          color: ColorsManger.silver,
+          color: ColorsManger.white,
           fontSize: 20.sp,
           fontWeight: FontWeight.bold,
         )
