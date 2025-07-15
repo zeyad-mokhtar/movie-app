@@ -15,12 +15,12 @@ class MovieDataWrapper {
 
   factory MovieDataWrapper.fromJson(Map<String, dynamic> json) {
     return MovieDataWrapper(
-      movieCount: json['movie_count'],
-      limit: json['limit'],
-      pageNumber: json['page_number'],
-      movies: (json['movies'] as List)
-          .map((e) => MovieDataModel.fromJson(e))
-          .toList(),
+      movieCount: json['movie_count'] ?? 0,
+      limit: json['limit'] ?? 0,
+      pageNumber: json['page_number'] ?? 0,
+      movies: (json['movies'] as List?)
+          ?.map((e) => MovieDataModel.fromJson(e))
+          .toList() ?? [],
     );
   }
 }

@@ -137,7 +137,7 @@ class ApisService {
     return left('Unexpected error occurred');
   }
 
-  static Future<Either<String, List<MovieDataModel>>> search(
+   Future<Either<String, List<MovieDataModel>>> search(
       {String query = ''}) async {
     try {
       Uri url =

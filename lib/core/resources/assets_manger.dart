@@ -16,6 +16,7 @@ class ImagesManger {
   static String clock = 'assets/images/clock.png';
   static String starincontainer = 'assets/images/starincontainer.png';
   static String screenShots = 'assets/images/large-screenshot1.png';
+  static String searchLogo = 'assets/images/search_logo.png';
 }
 
 class SvgManger {

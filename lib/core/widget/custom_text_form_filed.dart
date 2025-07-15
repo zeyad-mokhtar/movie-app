@@ -10,7 +10,8 @@ class CustomTextFormFiled extends StatelessWidget {
       this.suffixIcon,
       this.isSecure = false,
       this.controller,
-this.onClick,
+      this.onClick,
+      this.onChange,
       this.validate});
 
   final TextEditingController? controller;
@@ -19,12 +20,15 @@ this.onClick,
   final IconData preffixIcon;
   final VoidCallback? onClick;
   bool isSecure;
-  final FormFieldValidator<String>?validate;
+
+  final FormFieldValidator<String>? validate;
+  final ValueChanged<String>? onChange;
 
   @override
   Widget build(BuildContext context) {
     return TextFormField(
-      validator:validate ,
+      onChanged: onChange,
+      validator: validate,
       controller: controller,
       cursorColor: ColorsManger.white,
       obscureText: isSecure,

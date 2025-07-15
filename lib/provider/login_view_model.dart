@@ -2,7 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:movie/core/dialog/dialog.dart';
 import 'package:movie/core/resources/routes_manger.dart';
 import 'package:movie/data/models/login/user_login_request.dart';
-import 'package:movie/repository_concrete/login_repository.dart';
+
+import '../domain/repository_concrete/login_repository.dart';
 
 class LoginViewModel extends ChangeNotifier {
   bool isSecure = true;
