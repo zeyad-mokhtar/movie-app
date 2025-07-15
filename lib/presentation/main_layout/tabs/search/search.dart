@@ -32,7 +32,12 @@ class _SearchState extends State<Search> {
     // TODO: implement initState
     super.initState();
   }
-
+@override
+  void dispose() {
+    // TODO: implement dispose
+    super.dispose();
+    searchController.dispose();
+  }
   @override
   Widget build(BuildContext context) {
     return SafeArea(
@@ -61,7 +66,7 @@ class _SearchState extends State<Search> {
                       } else if (search.messageError.isNotEmpty) {
                         return Center(
                           child: Text(
-                            "${search.messageError}",
+                            search.messageError,
                             style: TextStyle(
                                 color: ColorsManger.white, fontSize: 16.sp),
                           ),
