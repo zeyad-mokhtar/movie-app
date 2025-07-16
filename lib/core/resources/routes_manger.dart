@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:movie/presentation/main_layout/tabs/home/movie_details/movie_details.dart';
 import 'package:movie/presentation/on_boarding/on_boarding1.dart';
 import 'package:movie/presentation/on_boarding/on_boarding2.dart';
 import 'package:movie/presentation/on_boarding/on_boarding3.dart';
@@ -11,6 +10,7 @@ import '../../presentation/authentication/sign_up/signup.dart';
 import '../../presentation/main_layout/main_layout.dart';
 import '../../presentation/on_boarding/on_boarding4.dart';
 import '../../presentation/on_boarding/on_boarding5.dart';
+import '../movie_details/movie_details.dart';
 
 class RoutesManger {
   static String onBoarding1 = '/onBoarding1';

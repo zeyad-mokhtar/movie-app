@@ -1,17 +1,17 @@
-import 'dart:developer';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:movie/core/movie_details/widget/actors_card.dart';
+import 'package:movie/core/movie_details/widget/custom_continer.dart';
+import 'package:movie/core/movie_details/widget/custom_genres.dart';
+import 'package:movie/core/movie_details/widget/custom_screen_shots.dart';
+import 'package:movie/core/movie_details/widget/similar_movie_item.dart';
 import 'package:movie/core/resources/assets_manger.dart';
 import 'package:movie/core/resources/colors_manger.dart';
 import 'package:movie/core/widget/custom_elvated_button.dart';
-import 'package:movie/presentation/main_layout/tabs/home/movie_details/widget/actors_card.dart';
-import 'package:movie/presentation/main_layout/tabs/home/movie_details/widget/custom_continer.dart';
+
 import 'package:flutter/cupertino.dart';
-import 'package:movie/presentation/main_layout/tabs/home/movie_details/widget/custom_genres.dart';
-import 'package:movie/presentation/main_layout/tabs/home/movie_details/widget/custom_screen_shots.dart';
-import 'package:movie/presentation/main_layout/tabs/home/movie_details/widget/similar_movie_item.dart';
-import 'package:movie/presentation/main_layout/tabs/home/widget/movie_item.dart';
+
 import 'package:movie/presentation/view_model/movie_detils_view_model.dart';
 import 'package:provider/provider.dart';
 

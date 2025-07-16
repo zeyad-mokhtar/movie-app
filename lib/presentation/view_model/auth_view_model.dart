@@ -3,10 +3,10 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:movie/core/resources/routes_manger.dart';
 
-import '../core/dialog/dialog.dart';
+import '../../core/dialog/dialog.dart';
 
-import '../data/models/register/user_regester_request.dart';
-import '../domain/repository_concrete/register_repository.dart';
+import '../../data/models/register/user_regester_request.dart';
+import '../../domain/repository_concrete/register_repository.dart';
 
 class AuthViewModel extends ChangeNotifier {
   bool isSecure = true;

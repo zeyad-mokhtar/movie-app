@@ -1,8 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:movie/core/resources/colors_manger.dart';
+import 'package:movie/data/apis_service/apis_service.dart';
+import 'package:movie/data/repository_impl/browse_repository_impl.dart';
+import 'package:movie/data/source_data_impl/browse_data_surce_api_impl.dart';
+import 'package:movie/domain/use_cases/browse_usecase.dart';
 import 'package:movie/presentation/main_layout/tabs/browse/widget/custmise_tab_bar.dart';
-import 'package:movie/presentation/main_layout/tabs/home/widget/movie_item.dart';
+import 'package:movie/core/movie_item/movie_item.dart';
 import 'package:movie/presentation/view_model/browse_view_model.dart';
 import 'package:provider/provider.dart';
 
@@ -16,20 +20,27 @@ class Browse extends StatefulWidget {
 class _CustomTabBarDemoState extends State<Browse>
     with SingleTickerProviderStateMixin {
   final List<String> genres = [
-    'Action',
-    'Adventure',
-    'Animation',
-    'Biography',
-    'Comedy',
-    'Crime',
-    'Drama',
-    'Fantasy',
-    'Horror',
-    'Mystery',
-    'Romance',
-    'Sci-Fi',
-    'Thriller',
-    'War',
+    "Action",
+    "Adventure",
+    "Animation",
+    "Biography",
+    "Comedy",
+    "Crime",
+    "Documentary",
+    "Drama",
+    "Family",
+    "Fantasy",
+    "History",
+    "Horror",
+    "Music",
+    "Musical",
+    "Mystery",
+    "Romance",
+    "Sci-Fi",
+    "Sport",
+    "Thriller",
+    "War",
+    "Western",
   ];
 
   late TabController tabController;
@@ -42,7 +53,11 @@ class _CustomTabBarDemoState extends State<Browse>
     tabController.addListener(() {
       setState(() {}); // علشان يحدث الـ UI
     });
-    browseViewModel = BrowseViewModel();
+    browseViewModel = BrowseViewModel(
+        browseUseCase: BrowseUseCase(
+            browseRepository: BrowseRepositoryImpl(
+                browseDataSource:
+                    BrowseDataSourceApiImpl(apisService: ApisService()))));
     browseViewModel.loadMovieByGenre(genres[0]);
   }
 
@@ -112,7 +127,7 @@ class _CustomTabBarDemoState extends State<Browse>
                       ),
                       itemBuilder: (context, index) {
                         return MovieItem(
-                          movieDataModel: viewModel.listMovieOfGenre[index],
+                          homeTabEntity: viewModel.listMovieOfGenre[index],
                         );
                       },
                     );

@@ -1,18 +1,16 @@
-import 'dart:developer';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:movie/core/resources/routes_manger.dart';
+import 'package:movie/domain/entity/hometab_entity.dart';
 
-import '../../../../../core/resources/assets_manger.dart';
-import '../../../../../core/resources/colors_manger.dart';
-import '../../../../../data/models/home_tab/movie_data_model.dart';
+import '../resources/assets_manger.dart';
+import '../resources/colors_manger.dart';
 
 class MovieItem extends StatelessWidget {
-  MovieItem({super.key, this.movieDataModel});
+  MovieItem({super.key, required this.homeTabEntity});
 
-  MovieDataModel? movieDataModel;
-
+HomeTabEntity homeTabEntity;
   @override
   Widget build(BuildContext context) {
     return Stack(
@@ -24,12 +22,11 @@ class MovieItem extends StatelessWidget {
                 Navigator.pushNamed(
                   context,
                   RoutesManger.moveDetails,
-                  arguments: movieDataModel!.id,
+                  arguments: homeTabEntity.id,
                 );
               },
               child: Image.network(
-                movieDataModel?.largeCoverImage ??
-                    'https://mir-s3-cdn-cf.behance.net/project_modules/max_1200/e22ff753131197.596c4c560ae3b.jpg',
+                homeTabEntity.image ,
                 fit: BoxFit.cover,
               ),
             )),
@@ -42,7 +39,7 @@ class MovieItem extends StatelessWidget {
               child: Row(
                 children: [
                   Text(
-                    (movieDataModel?.rating ?? 0.0).toString(),
+                  "${homeTabEntity.rating}",
                     style: Theme.of(context).textTheme.titleSmall,
                   ),
                   SizedBox(

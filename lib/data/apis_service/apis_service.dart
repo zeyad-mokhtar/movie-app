@@ -68,7 +68,7 @@ class ApisService {
   }
 
   /// home tab
-  static Future<Either<String, List<MovieDataModel>>> getMovie(
+   Future<Either<String, List<MovieDataModel>>> getMovie(
       {String genre = '', int limit = 20, String sortedby = ''}) async {
     try {
       Uri url = Uri.parse(

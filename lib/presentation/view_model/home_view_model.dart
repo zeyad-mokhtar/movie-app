@@ -1,59 +1,56 @@
-import 'dart:developer';
-
 import 'package:flutter/cupertino.dart';
-import 'package:movie/data/apis_service/apis_service.dart';
+import 'package:movie/domain/entity/hometab_entity.dart';
 
-import '../../data/models/home_tab/movie_data_model.dart';
+import '../../domain/use_cases/home_usecase.dart';
 
 class HomeViewModel extends ChangeNotifier {
-  List<MovieDataModel> movie = [];
-  List<MovieDataModel> movieDependOnGenre = [];
+  HomeTabUseCase homeTabUseCase;
+
+  HomeViewModel({required this.homeTabUseCase});
+
+  List<HomeTabEntity> movie = [];
+  List<HomeTabEntity> movieDependOnGenre = [];
   String? errorMessage;
   String? errorMessageDependOnGenre;
   bool isLoading = false;
-  bool isLoadingDependOnGenre  = false;
+  bool isLoadingDependOnGenre = false;
   int categoryIndex = 0;
 
-  void getMovies() async {
+  Future<void> getMovies() async {
     isLoading = true;
-    var result = await ApisService.getMovie(sortedby: 'year', limit: 10);
+    var result = await homeTabUseCase.invoke(limit: 10, sortedBy: 'year');
     result.fold(
-          (error) {
+      (error) {
         isLoading = false;
         errorMessage = error;
         notifyListeners();
       },
-          (movieList) {
-
-            isLoading = false;
+      (movieList) {
+        isLoading = false;
         movie = movieList;
         notifyListeners();
       },
     );
-
-
   }
 
-  getMovieDependOnGenre({String genre = ''}) async {
-    isLoadingDependOnGenre=true;
-    var result = await ApisService.getMovie(
+  Future<void> getMovieDependOnGenre({String genre = ''}) async {
+    isLoadingDependOnGenre = true;
+    var result = await homeTabUseCase.invoke(
       limit: 30,
       genre: genre,
     );
     result.fold(
-          (error) {
+      (error) {
         isLoadingDependOnGenre = false;
         errorMessageDependOnGenre = error;
         notifyListeners();
       },
-          (listMoviesDependOnGenre) {
-
+      (listMoviesDependOnGenre) {
         isLoadingDependOnGenre = false;
         movieDependOnGenre = listMoviesDependOnGenre;
         notifyListeners();
       },
     );
-
   }
 
   void increment() {

@@ -8,7 +8,7 @@ import 'package:provider/provider.dart';
 
 import '../../../data/apis_service/apis_service.dart';
 import '../../../data/source_data_impl/register_source_data_api.dart';
-import '../../../provider/auth_view_model.dart';
+import '../../view_model/auth_view_model.dart';
 import '../widget/custom_text_button.dart';
 import '../../../data/models/register/user_regester_request.dart';
 

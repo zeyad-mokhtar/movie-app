@@ -6,7 +6,7 @@ import 'package:movie/core/widget/custom_elvated_button.dart';
 import 'package:movie/core/widget/custom_text_form_filed.dart';
 import 'package:movie/data/repository_impl/login_repository.dart';
 import 'package:movie/data/source_data_impl/login_source_data_api.dart';
-import 'package:movie/provider/login_view_model.dart';
+import 'package:movie/presentation/view_model/login_view_model.dart';
 import 'package:provider/provider.dart';
 
 import '../../../data/apis_service/apis_service.dart';

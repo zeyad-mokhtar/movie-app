@@ -2,7 +2,7 @@ import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:movie/presentation/main_layout/tabs/home/widget/movie_item.dart';
+import 'package:movie/core/movie_item/movie_item.dart';
 import 'package:movie/presentation/view_model/home_view_model.dart';
 import 'package:provider/provider.dart';
 
@@ -79,9 +79,7 @@ class _HomeState extends State<Home> {
                     Positioned.fill(
                       child: Image.network(
                         homeViewModel.movie.isNotEmpty
-                            ? homeViewModel
-                                    .movie[selectIndex].largeCoverImage ??
-                                ''
+                            ? homeViewModel.movie[selectIndex].image
                             : "https://tse4.mm.bing.net/th/id/OIP.VgrCo7BBdIs0PVMbuxToBwHaKe?rs=1&pid=ImgDetMain&o=7&rm=3",
                         fit: BoxFit.fill,
                       ),
@@ -134,7 +132,7 @@ class _HomeState extends State<Home> {
                                       items: homeViewModel.movie
                                           .map(
                                             (movie) => MovieItem(
-                                              movieDataModel: movie,
+                                              homeTabEntity: movie,
                                             ),
                                           )
                                           .toList())),
@@ -195,7 +193,7 @@ class _HomeState extends State<Home> {
                               itemBuilder: (context, index) => Padding(
                                 padding: EdgeInsets.symmetric(horizontal: 8.w),
                                 child: MovieItem(
-                                  movieDataModel:
+                                  homeTabEntity:
                                       viewModel.movieDependOnGenre[index],
                                 ),
                               ),
@@ -212,7 +210,7 @@ class _HomeState extends State<Home> {
                       physics: NeverScrollableScrollPhysics(),
                       itemBuilder: (context, index) {
                         return MovieItem(
-                          movieDataModel: viewModel.movieDependOnGenre[index],
+                          homeTabEntity: viewModel.movieDependOnGenre[index],
                         );
                       },
                     ),

@@ -9,7 +9,7 @@ import '../../data/repository_impl/login_repository.dart';
 import '../../data/source_data_impl/login_shared_prefs_local_datasource.dart';
 import '../../data/source_data_impl/login_source_data_api.dart';
 import '../../domain/use_cases/login_usecase.dart';
-import '../../provider/login_view_model.dart';
+import '../view_model/login_view_model.dart';
 
 class OnBoarding6 extends StatefulWidget {
   @override

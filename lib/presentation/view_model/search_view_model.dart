@@ -1,21 +1,21 @@
 import 'package:flutter/material.dart';
-import 'package:movie/data/models/home_tab/movie_data_model.dart';
-import 'package:movie/domain/repository_concrete/search_repository.dart';
+import 'package:movie/domain/entity/hometab_entity.dart';
+import 'package:movie/domain/use_cases/search_usecase.dart';
 
 class SearchViewModel extends ChangeNotifier {
-  final SearchRepository searchRepository;
+  SearchUseCase searchUseCase;
 
-  List<MovieDataModel> movie = [];
+  SearchViewModel({required this.searchUseCase});
+
+  List<HomeTabEntity> movie = [];
   bool isLoading = false;
   String messageError = '';
-
-  SearchViewModel({required this.searchRepository});
 
   void search(String query) async {
     isLoading = true;
     notifyListeners();
 
-    final result = await searchRepository.search(query);
+    final result = await searchUseCase.invoke(query);
 
     result.fold(
       (error) {
@@ -26,7 +26,7 @@ class SearchViewModel extends ChangeNotifier {
       (data) {
         isLoading = false;
         movie = data;
-        messageError = '';
+        messageError = data.isEmpty ? 'No results found' : '';
         notifyListeners();
       },
     );
