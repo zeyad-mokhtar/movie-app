@@ -1,15 +1,18 @@
 import 'package:flutter/cupertino.dart';
-import 'package:movie/domain/entity/hometab_entity.dart';
+import 'package:injectable/injectable.dart';
+import 'package:movie/domain/entity/movie_entity.dart';
 
 import '../../domain/use_cases/home_usecase.dart';
 
+@injectable
 class HomeViewModel extends ChangeNotifier {
   HomeTabUseCase homeTabUseCase;
 
+  @factoryMethod
   HomeViewModel({required this.homeTabUseCase});
 
-  List<HomeTabEntity> movie = [];
-  List<HomeTabEntity> movieDependOnGenre = [];
+  List<MovieEntity> movie = [];
+  List<MovieEntity> movieDependOnGenre = [];
   String? errorMessage;
   String? errorMessageDependOnGenre;
   bool isLoading = false;

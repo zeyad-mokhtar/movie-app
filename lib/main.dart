@@ -1,23 +1,22 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:movie/data/apis_service/apis_service.dart';
 
 import 'package:movie/movie_app.dart';
 import 'package:movie/presentation/view_model/home_view_model.dart';
+import 'package:movie/presentation/view_model/login_view_model.dart';
+import 'package:movie/presentation/view_model/profile_view_model.dart';
 import 'package:provider/provider.dart';
 
-import 'data/repository_impl/home_repository_impl.dart';
-import 'data/source_data_impl/home_data_source_api_impl.dart';
-import 'domain/use_cases/home_usecase.dart';
+import 'core/di/di.dart';
 
 void main() async {
-  await ScreenUtil.ensureScreenSize();
+  configureDependencies();
 
-  runApp(ChangeNotifierProvider<HomeViewModel>(
-      create: (_) => HomeViewModel(
-          homeTabUseCase: HomeTabUseCase(
-              homeTabRepository: HomeTabRepositoryImpl(
-                  homeTabDataSource:
-                      HomeTabDataSourceApiImpl(apisService: ApisService())))),
-      child: MovieApp()));
+
+  await ScreenUtil.ensureScreenSize();
+  runApp(MultiProvider(providers: [
+    ChangeNotifierProvider(create: (_) => getIt<ProfileViewModel>()),
+    ChangeNotifierProvider(create: (_) => getIt<HomeViewModel>()),
+    ChangeNotifierProvider(create: (context) => getIt<LoginViewModel>())
+  ], child: MovieApp()));
 }

@@ -1,9 +1,11 @@
 import 'package:dartz/dartz.dart';
-import 'package:movie/domain/entity/hometab_entity.dart';
+
+
+import '../entity/movie_entity.dart';
 
 abstract class SearchRepository{
 
 
-  Future<Either<String,List<HomeTabEntity>>>search(String query);
+  Future<Either<String,List<MovieEntity>>>search(String query);
 
 }

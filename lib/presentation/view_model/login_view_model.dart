@@ -1,15 +1,20 @@
 import 'package:flutter/material.dart';
+import 'package:injectable/injectable.dart';
 import 'package:movie/core/dialog/dialog.dart';
 import 'package:movie/core/resources/routes_manger.dart';
 import 'package:movie/data/models/login/user_login_request.dart';
+import 'package:movie/domain/use_cases/login_usecase.dart';
 
-import '../../domain/repository_concrete/login_repository.dart';
 
+
+@injectable
 class LoginViewModel extends ChangeNotifier {
   bool isSecure = true;
-  LoginRepository loginRepository;
+LoginUseCase loginUseCase;
+  String token = '';
 
-  LoginViewModel({required this.loginRepository});
+  @factoryMethod
+  LoginViewModel({required this.loginUseCase});
 
   void clickPassword() {
     isSecure = !isSecure;
@@ -18,16 +23,18 @@ class LoginViewModel extends ChangeNotifier {
 
   void signIn(UserLoginRequest loginRequest, BuildContext context) async {
     DialogUtils.showLoadingDialog('loading', context);
-    var result = await loginRepository.login(loginRequest);
+    var result = await loginUseCase.invoke(loginRequest);
     DialogUtils.hideDialog(context);
     result.fold((errorMessage) {
       var dialogMessageLogin = errorMessage;
       DialogUtils.showDialogMessage(context,
           message: dialogMessageLogin!, negActionTitle: 'try again');
       notifyListeners();
-    }, (succsees) {
+    }, (succsees) async {
       var dialogMessageLogin = succsees.message;
-
+      token = succsees.token!;
+      await loginUseCase.saveToken(token);
+      notifyListeners();
       DialogUtils.showDialogMessage(
         context,
         message: dialogMessageLogin!,

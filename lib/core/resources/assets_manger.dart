@@ -20,9 +20,11 @@ class ImagesManger {
 }
 
 class SvgManger {
-  static String google = 'assets/images/🦆 icon _google_.svg';
+  static String signInWithGoogle = 'assets/svg/🦆 icon _google_.svg';
   static String home = 'assets/svg/un_selected_home.svg';
   static String browse = 'assets/svg/un_selected_browse.svg';
   static String search = 'assets/svg/un_selected_search.svg';
   static String profile = 'assets/svg/un_selected_profile.svg';
+  static String exit = 'assets/svg/exit.svg';
+
 }

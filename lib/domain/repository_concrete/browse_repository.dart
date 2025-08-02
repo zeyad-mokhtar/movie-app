@@ -1,9 +1,10 @@
 import 'package:dartz/dartz.dart';
-import 'package:movie/domain/entity/hometab_entity.dart';
+
+import '../entity/movie_entity.dart';
 
 abstract class BrowseRepository {
 
-  Future<Either<String,List<HomeTabEntity>>>browseMovie(String genre);
+  Future<Either<String,List<MovieEntity>>>browseMovie(String genre);
 
 
 }

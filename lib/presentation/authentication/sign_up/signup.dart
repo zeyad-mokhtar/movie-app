@@ -1,14 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:movie/core/di/di.dart';
 import 'package:movie/core/resources/routes_manger.dart';
 import 'package:movie/core/widget/custom_elvated_button.dart';
 import 'package:movie/core/widget/custom_text_form_filed.dart';
-import 'package:movie/data/repository_impl/register_repository.dart';
+
 import 'package:provider/provider.dart';
 
-import '../../../data/apis_service/apis_service.dart';
-import '../../../data/source_data_impl/register_source_data_api.dart';
-import '../../view_model/auth_view_model.dart';
+import '../../view_model/regester_view_model.dart';
 import '../widget/custom_text_button.dart';
 import '../../../data/models/register/user_regester_request.dart';
 
@@ -27,8 +26,8 @@ class _SignUpState extends State<SignUp> {
   late TextEditingController controllerConfirmPassword;
   late TextEditingController controllerPhone;
 
-  late AuthViewModel myProvider;
-  final _formKey=GlobalKey<FormState>();
+  late RegesterViewModel myProvider;
+  final _formKey = GlobalKey<FormState>();
 
   @override
   void initState() {
@@ -38,9 +37,7 @@ class _SignUpState extends State<SignUp> {
     controllerPassword = TextEditingController();
     controllerConfirmPassword = TextEditingController();
     controllerPhone = TextEditingController();
-    myProvider = AuthViewModel(
-        resgisterRepository: RegisterRepositoryImpl(
-            dataSource: RegisterSourceDataApiImpl(apisService: ApisService())));
+    myProvider = getIt<RegesterViewModel>();
   }
 
   @override
@@ -69,7 +66,7 @@ class _SignUpState extends State<SignUp> {
         padding: REdgeInsets.symmetric(horizontal: 16),
         child: ChangeNotifierProvider.value(
           value: myProvider,
-          child: Consumer<AuthViewModel>(
+          child: Consumer<RegesterViewModel>(
             builder: (context, myProvider, child) {
               return Padding(
                 padding: REdgeInsets.symmetric(horizontal: 16),
@@ -83,11 +80,11 @@ class _SignUpState extends State<SignUp> {
                           height: 120.h,
                         ),
                         CustomTextFormFiled(
-                          validate: (value) {
-                            if(value!.length<3){
-                              return 'name must be longer than 3 chractars';
-                            }
-                          },
+                            validate: (value) {
+                              if (value!.length < 3) {
+                                return 'name must be longer than 3 chractars';
+                              }
+                            },
                             controller: controllerName,
                             title: 'Name',
                             preffixIcon: Icons.account_box_rounded),
@@ -107,7 +104,6 @@ class _SignUpState extends State<SignUp> {
                               }
                               return null;
                             },
-
                             controller: controllerEmail,
                             title: 'Email',
                             preffixIcon: Icons.email_sharp),
@@ -118,13 +114,10 @@ class _SignUpState extends State<SignUp> {
                           validate: (value) {
                             if (value == null || value.isEmpty) {
                               return 'Password required';
-                            }else if(value.length<8){
+                            } else if (value.length < 8) {
                               return 'Password must be strong';
-
                             }
-
                           },
-
                           controller: controllerPassword,
                           title: 'Password',
                           preffixIcon: Icons.lock,
@@ -141,11 +134,9 @@ class _SignUpState extends State<SignUp> {
                           validate: (value) {
                             if (value == null || value.isEmpty) {
                               return 'ConfirmPassword required';
-                            }else if(value.length<8){
+                            } else if (value.length < 8) {
                               return 'ConfirmPassword must be strong';
-
                             }
-
                           },
                           controller: controllerConfirmPassword,
                           title: 'ConfirmPassword',
@@ -163,11 +154,10 @@ class _SignUpState extends State<SignUp> {
                           validate: (value) {
                             if (value == null || value.isEmpty) {
                               return 'number Phone required';
-                            } else if (value.length<11) {
+                            } else if (value.length < 11) {
                               return 'invalid number phone';
                             }
                             return null;
-
                           },
                           controller: controllerPhone,
                           title: 'Phone',
@@ -191,7 +181,8 @@ class _SignUpState extends State<SignUp> {
                             CustomTextButton(
                               title: 'login',
                               onClick: () {
-                                Navigator.pushNamed(context, RoutesManger.signIn);
+                                Navigator.pushNamed(
+                                    context, RoutesManger.signIn);
                               },
                             )
                           ],
@@ -209,7 +200,7 @@ class _SignUpState extends State<SignUp> {
   }
 
   void _onClick() {
-    if(_formKey.currentState!.validate()){
+    if (_formKey.currentState!.validate()) {
       UserRegesterRequest request = UserRegesterRequest(
         name: controllerName.text,
         email: controllerEmail.text,
@@ -221,6 +212,5 @@ class _SignUpState extends State<SignUp> {
 
       myProvider.signUp(request, context);
     }
-
   }
 }

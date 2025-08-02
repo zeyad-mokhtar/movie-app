@@ -5,9 +5,10 @@ import '../../../../../../core/resources/assets_manger.dart';
 import '../../../../../../core/resources/colors_manger.dart';
 import '../../../../../../core/resources/routes_manger.dart';
 import '../../../../../../data/models/movie_suggestions/similar_movie_model.dart';
+import '../../../domain/entity/movie_entity.dart';
 
 class SimilarMovieItem extends StatelessWidget {
-  final SimilarMovieModel movie;
+  final MovieEntity movie;
 
   const SimilarMovieItem({super.key, required this.movie});
 
@@ -30,7 +31,7 @@ class SimilarMovieItem extends StatelessWidget {
                 height: 279.h,
                 width: 188.w,
                 child: Image.network(
-                  movie?.backgroundImage ??
+                  movie?.image ??
                       'https://mir-s3-cdn-cf.behance.net/project_modules/max_1200/e22ff753131197.596c4c560ae3b.jpg',
                   fit: BoxFit.cover,
                 ),

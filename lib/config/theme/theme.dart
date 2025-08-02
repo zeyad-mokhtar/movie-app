@@ -92,6 +92,6 @@ class ThemeManger {
           color: ColorsManger.white,
           fontSize: 20.sp,
           fontWeight: FontWeight.bold,
-        )
+        ),
       ));
 }

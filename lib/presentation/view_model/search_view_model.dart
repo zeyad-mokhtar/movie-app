@@ -1,13 +1,15 @@
 import 'package:flutter/material.dart';
-import 'package:movie/domain/entity/hometab_entity.dart';
+import 'package:injectable/injectable.dart';
 import 'package:movie/domain/use_cases/search_usecase.dart';
 
+import '../../domain/entity/movie_entity.dart';
+@injectable
 class SearchViewModel extends ChangeNotifier {
   SearchUseCase searchUseCase;
-
+@factoryMethod
   SearchViewModel({required this.searchUseCase});
 
-  List<HomeTabEntity> movie = [];
+  List<MovieEntity> movie = [];
   bool isLoading = false;
   String messageError = '';
 

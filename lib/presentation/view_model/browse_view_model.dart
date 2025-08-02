@@ -1,17 +1,16 @@
 import 'package:flutter/material.dart';
-import 'package:movie/data/apis_service/apis_service.dart';
-import 'package:movie/data/models/home_tab/movie_data_model.dart';
-import 'package:movie/domain/entity/hometab_entity.dart';
+import 'package:injectable/injectable.dart';
+import 'package:movie/domain/entity/movie_entity.dart';
 import 'package:movie/domain/use_cases/browse_usecase.dart';
-
+@injectable
 class BrowseViewModel extends ChangeNotifier {
   BrowseUseCase browseUseCase;
-
+@factoryMethod
   BrowseViewModel({required this.browseUseCase});
 
   bool isLoading = false;
   String errorMessage = '';
-  List<HomeTabEntity> listMovieOfGenre = [];
+  List<MovieEntity> listMovieOfGenre = [];
   String currentGenre = '';
 
   loadMovieByGenre(String genre) async {

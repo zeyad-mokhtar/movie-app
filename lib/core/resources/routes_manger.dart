@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:movie/presentation/main_layout/tabs/profile/update_profile/update_profile.dart';
 import 'package:movie/presentation/on_boarding/on_boarding1.dart';
 import 'package:movie/presentation/on_boarding/on_boarding2.dart';
 import 'package:movie/presentation/on_boarding/on_boarding3.dart';
@@ -24,6 +25,7 @@ class RoutesManger {
   static String resrtPassword = '/resrtPassword';
   static String mainLayOut = '/mainLayOur';
   static String moveDetails = '/moveDetails';
+  static String updateProfile = '/updateProfile';
   static Map<String, WidgetBuilder> routes = {
     onBoarding1: (_) => OnBoarding1(),
     onBoarding2: (_) => OnBoarding2(),
@@ -36,5 +38,7 @@ class RoutesManger {
     resrtPassword: (_) => RestPassWard(),
     mainLayOut: (_) => MainLayout(),
     moveDetails: (_) => MovieDetails(),
+    updateProfile
+        : (_) => UpdateProfile(),
   };
 }

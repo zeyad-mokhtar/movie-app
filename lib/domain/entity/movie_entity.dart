@@ -1,9 +1,9 @@
-class HomeTabEntity {
+class MovieEntity {
   final int id;
   final String image;
   final double rating;
 
-  HomeTabEntity({
+  MovieEntity({
     required this.id,
     required this.image,
     required this.rating,

@@ -1,35 +1,38 @@
-
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:movie/core/resources/routes_manger.dart';
-import 'package:movie/domain/entity/hometab_entity.dart';
 
+import '../../domain/entity/movie_entity.dart';
 import '../resources/assets_manger.dart';
 import '../resources/colors_manger.dart';
 
 class MovieItem extends StatelessWidget {
-  MovieItem({super.key, required this.homeTabEntity});
+  MovieItem({super.key, required this.movieEntity});
 
-HomeTabEntity homeTabEntity;
+  MovieEntity movieEntity;
+
   @override
   Widget build(BuildContext context) {
     return Stack(
       children: [
-        ClipRRect(
-            borderRadius: BorderRadius.circular(20.r),
-            child: InkWell(
-              onTap: () {
-                Navigator.pushNamed(
-                  context,
-                  RoutesManger.moveDetails,
-                  arguments: homeTabEntity.id,
-                );
-              },
+        InkWell(
+          onTap: () {
+            Navigator.pushNamed(
+              context,
+              RoutesManger.moveDetails,
+              arguments: movieEntity.id,
+            );
+          },
+          child: ClipRRect(
+              borderRadius: BorderRadius.circular(20.r),
               child: Image.network(
-                homeTabEntity.image ,
+                movieEntity.image,
                 fit: BoxFit.cover,
-              ),
-            )),
+                 width: 200.w,
+                height:300.h,
+              )),
+
+        ),
         Positioned(
           top: 10,
           left: 10,
@@ -39,7 +42,7 @@ HomeTabEntity homeTabEntity;
               child: Row(
                 children: [
                   Text(
-                  "${homeTabEntity.rating}",
+                    "${movieEntity.rating}",
                     style: Theme.of(context).textTheme.titleSmall,
                   ),
                   SizedBox(

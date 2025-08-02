@@ -1,20 +1,25 @@
-
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:injectable/injectable.dart';
 import 'package:movie/core/resources/routes_manger.dart';
+import 'package:movie/domain/use_cases/rgeister_usecase.dart';
 
 import '../../core/dialog/dialog.dart';
 
 import '../../data/models/register/user_regester_request.dart';
 import '../../domain/repository_concrete/register_repository.dart';
 
-class AuthViewModel extends ChangeNotifier {
+@injectable
+class RegesterViewModel extends ChangeNotifier {
   bool isSecure = true;
   bool confirmPassword = true;
   String? dialogMessageRegester;
   String? dialogMessageLogin;
-RegisterRepository resgisterRepository;
-AuthViewModel({required this.resgisterRepository});
+  RegisterUseCase registerUseCase;
+
+  @factoryMethod
+  RegesterViewModel({required this.registerUseCase});
+
   void clickConfirmPassword() {
     confirmPassword = !confirmPassword;
     notifyListeners();
@@ -27,7 +32,7 @@ AuthViewModel({required this.resgisterRepository});
 
   void signUp(UserRegesterRequest regesterRequest, BuildContext context) async {
     DialogUtils.showLoadingDialog('Loading', context);
-    var result = await resgisterRepository.register(regesterRequest);
+    var result = await registerUseCase.invoke(regesterRequest);
     DialogUtils.hideDialog(context);
     result.fold((errorMessage) {
       dialogMessageRegester = errorMessage;
@@ -50,5 +55,4 @@ AuthViewModel({required this.resgisterRepository});
       notifyListeners();
     });
   }
-
 }

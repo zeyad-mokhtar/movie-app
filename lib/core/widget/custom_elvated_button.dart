@@ -4,7 +4,7 @@ import 'package:movie/core/resources/colors_manger.dart';
 class CustomElvatedButton extends StatelessWidget {
   const CustomElvatedButton({
     super.key,
-    required this.title,
+     this.title,
     required this.onClick,
     this.colorButton,
     this.colorTextButton,
@@ -12,7 +12,7 @@ class CustomElvatedButton extends StatelessWidget {
   });
 
   final VoidCallback onClick;
-  final String title;
+  final String ?title;
   final String? image;
   final Color? colorButton;
   final Color? colorTextButton;
@@ -42,7 +42,7 @@ class CustomElvatedButton extends StatelessWidget {
           ],
           Flexible(
             child: Text(
-              title,
+              title??"",
               style: Theme.of(context).textTheme.labelMedium?.copyWith(
                 color: textColor,
               ),

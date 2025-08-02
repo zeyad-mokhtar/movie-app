@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:movie/core/di/di.dart';
 import 'package:movie/core/resources/assets_manger.dart';
 import 'package:movie/core/resources/colors_manger.dart';
 import 'package:movie/core/widget/custom_text_form_filed.dart';
@@ -8,7 +9,6 @@ import 'package:movie/data/repository_impl/search_repository_impl.dart';
 import 'package:movie/data/source_data_impl/search_data_source_api_impl.dart';
 import 'package:movie/domain/use_cases/search_usecase.dart';
 import 'package:movie/core/movie_item/movie_item.dart';
-import 'package:movie/presentation/view_model/home_view_model.dart';
 import 'package:movie/presentation/view_model/search_view_model.dart';
 import 'package:provider/provider.dart';
 
@@ -26,10 +26,7 @@ class _SearchState extends State<Search> {
   @override
   void initState() {
     searchController = TextEditingController();
-    searchViewModel = SearchViewModel(searchUseCase: SearchUseCase(
-        searchRepository: SearchRepositoryImpl(
-            searchDataSource: SearchDataSourceApiImpl(
-                apisService: ApisService()))));
+    searchViewModel = getIt<SearchViewModel>();
     // TODO: implement initState
     super.initState();
   }
@@ -97,7 +94,7 @@ class _SearchState extends State<Search> {
                           ),
                           itemBuilder: (context, index) {
                             return MovieItem(
-                                homeTabEntity: search.movie[index]);
+                                movieEntity: search.movie[index]);
                           },
                         );
                       }

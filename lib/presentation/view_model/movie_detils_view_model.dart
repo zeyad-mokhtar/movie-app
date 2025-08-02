@@ -1,22 +1,25 @@
-import 'dart:developer';
-
 import 'package:flutter/material.dart';
-import 'package:movie/data/apis_service/apis_service.dart';
+import 'package:injectable/injectable.dart';
 import 'package:movie/data/models/movie_details/movie_details_model.dart';
+import 'package:movie/domain/use_cases/moviedetails_usecase.dart';
 
-import '../../data/models/movie_suggestions/similar_movie_model.dart';
-
+import '../../data/models/favourite_model/favourite_movie_model.dart';
+import '../../domain/entity/movie_entity.dart';
+@injectable
 class MovieDetailsViewModel extends ChangeNotifier {
   bool isLoading = false;
   String errorMessage = '';
   MovieDetailsModel? movie;
   String errorMessageOfSimilarMovie = '';
-  List<SimilarMovieModel> movieSimilarList = [];
-
+  List<MovieEntity> movieSimilarList = [];
+  MovieEntity? movieFavouriteData;
+MovieDetailsUseCase movieDetailsUseCase;
+@factoryMethod
+  MovieDetailsViewModel({required this.movieDetailsUseCase});
   loadMovieDetails(int movieId) async {
     isLoading = true;
-    var result = await ApisService.getMovieDetails(
-        movieId: movieId, withImage: true, withCast: true);
+    var result = await movieDetailsUseCase.getMovieDetails (
+       movieId,true,  true);
     result.fold(
       (error) {
         isLoading = false;
@@ -33,7 +36,8 @@ class MovieDetailsViewModel extends ChangeNotifier {
   }
 
   loadMovieSuggestions(int movieId) async {
-    var result = await ApisService.getMovieSimilar(movieId);
+    var result = await
+    movieDetailsUseCase.getMovieSimilar(movieId);
     result.fold(
       (error) {
         errorMessageOfSimilarMovie = error;
@@ -44,5 +48,28 @@ class MovieDetailsViewModel extends ChangeNotifier {
         notifyListeners();
       },
     );
+  }
+
+  Future<void> addMovie(String token, FavouriteMovieModel movieRequest) async {
+    final result = await movieDetailsUseCase.addMovieToWishList(token, movieRequest);
+
+    result.fold(
+      (error) {
+        errorMessage = error;
+        notifyListeners();
+      },
+      (data) {
+        movieFavouriteData = data;
+        notifyListeners();
+      },
+    );
+  }
+
+  Future<String> deleteMovie(String token, String movieId) async {
+     return  await  movieDetailsUseCase.removeMovie(token, movieId);
+  }
+
+  Future<bool> movieIsFavourite(String token, String movieId) async {
+    return await  movieDetailsUseCase.isMovieFavourite(token, movieId);
   }
 }

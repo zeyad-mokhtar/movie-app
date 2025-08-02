@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:movie/core/di/di.dart';
 import 'package:movie/core/resources/colors_manger.dart';
 import 'package:movie/data/apis_service/apis_service.dart';
 import 'package:movie/data/repository_impl/browse_repository_impl.dart';
@@ -51,13 +52,9 @@ class _CustomTabBarDemoState extends State<Browse>
     super.initState();
     tabController = TabController(length: genres.length, vsync: this);
     tabController.addListener(() {
-      setState(() {}); // علشان يحدث الـ UI
+      setState(() {});
     });
-    browseViewModel = BrowseViewModel(
-        browseUseCase: BrowseUseCase(
-            browseRepository: BrowseRepositoryImpl(
-                browseDataSource:
-                    BrowseDataSourceApiImpl(apisService: ApisService()))));
+    browseViewModel = getIt<BrowseViewModel>();
     browseViewModel.loadMovieByGenre(genres[0]);
   }
 
@@ -127,7 +124,7 @@ class _CustomTabBarDemoState extends State<Browse>
                       ),
                       itemBuilder: (context, index) {
                         return MovieItem(
-                          homeTabEntity: viewModel.listMovieOfGenre[index],
+                          movieEntity: viewModel.listMovieOfGenre[index],
                         );
                       },
                     );
