@@ -37,6 +37,7 @@ class _MainLayoutState extends State<MainLayout> {
                 activeIcon: SvgPicture.asset(
                   SvgManger.home,
                   color: ColorsManger.yellow,
+
                 )),
             BottomNavigationBarItem(
                 icon: SvgPicture.asset(SvgManger.search),

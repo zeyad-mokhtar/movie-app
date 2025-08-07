@@ -72,6 +72,13 @@ class _HomeState extends State<Home> {
                     child: CircularProgressIndicator(
                   color: ColorsManger.white,
                 )));
+          } else if (viewModel.errorMessage != null) {
+            return Center(
+              child: Text(
+                "${viewModel.errorMessage}",
+                style: TextStyle(color: ColorsManger.white, fontSize: 16.sp),
+              ),
+            );
           } else {
             return Column(
               children: [
@@ -174,26 +181,16 @@ class _HomeState extends State<Home> {
                 toogle
                     ? SizedBox(
                         height: 300.h,
-                        child: viewModel.isLoadingDependOnGenre
-                            ? Padding(
-                                padding: REdgeInsets.all(60.0),
-                                child: SizedBox(
-                                  width: 25.w,
-                                  height: 15.h,
-                                ),
-                              )
-                            : ListView.builder(
-                                scrollDirection: Axis.horizontal,
-                                itemCount: viewModel.movieDependOnGenre.length,
-                                itemBuilder: (context, index) => Padding(
-                                  padding:
-                                      EdgeInsets.symmetric(horizontal: 8.w),
-                                  child: MovieItem(
-                                    movieEntity:
-                                        viewModel.movieDependOnGenre[index],
-                                  ),
-                                ),
-                              ),
+                        child: ListView.builder(
+                          scrollDirection: Axis.horizontal,
+                          itemCount: viewModel.movieDependOnGenre.length,
+                          itemBuilder: (context, index) => Padding(
+                            padding: EdgeInsets.symmetric(horizontal: 8.w),
+                            child: MovieItem(
+                              movieEntity: viewModel.movieDependOnGenre[index],
+                            ),
+                          ),
+                        ),
                       )
                     : GridView.builder(
                         gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(

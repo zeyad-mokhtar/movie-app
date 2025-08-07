@@ -4,7 +4,9 @@ import 'package:movie/config/theme/theme.dart';
 import 'package:movie/core/resources/routes_manger.dart';
 
 class MovieApp extends StatelessWidget {
-  const MovieApp({super.key});
+  final String initialRoute;
+
+  const MovieApp({super.key,required this.initialRoute});
 
   @override
   Widget build(BuildContext context) {
@@ -15,7 +17,7 @@ class MovieApp extends StatelessWidget {
       builder: (context, child) {
         return MaterialApp(
           routes: RoutesManger.routes,
-          initialRoute: RoutesManger.signUp,
+          initialRoute:initialRoute,
           debugShowCheckedModeBanner: false,
           theme: ThemeManger.light,
           darkTheme: ThemeManger.dark,

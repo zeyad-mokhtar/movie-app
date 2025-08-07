@@ -2,10 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:movie/core/di/di.dart';
 import 'package:movie/core/resources/colors_manger.dart';
-import 'package:movie/data/apis_service/apis_service.dart';
-import 'package:movie/data/repository_impl/browse_repository_impl.dart';
-import 'package:movie/data/source_data_impl/browse_data_surce_api_impl.dart';
-import 'package:movie/domain/use_cases/browse_usecase.dart';
 import 'package:movie/presentation/main_layout/tabs/browse/widget/custmise_tab_bar.dart';
 import 'package:movie/core/movie_item/movie_item.dart';
 import 'package:movie/presentation/view_model/browse_view_model.dart';
@@ -43,7 +39,6 @@ class _CustomTabBarDemoState extends State<Browse>
     "War",
     "Western",
   ];
-
   late TabController tabController;
   late BrowseViewModel browseViewModel;
 

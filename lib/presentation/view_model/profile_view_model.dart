@@ -21,7 +21,7 @@ class ProfileViewModel extends ChangeNotifier {
   @factoryMethod
   ProfileViewModel({required this.profileUseCase});
 
-  loadProfile(String token) async {
+  Future<void> loadProfile(String token) async {
     isLoading = true;
     notifyListeners();
     var result = await profileUseCase.getProfile(token);
@@ -39,7 +39,7 @@ class ProfileViewModel extends ChangeNotifier {
     );
   }
 
-  loadAllFavouriteMovies(String token) async {
+  Future<void> loadAllFavouriteMovies(String token) async {
     isLoading = true;
     notifyListeners();
     var result = await profileUseCase.getFavouriteMovie(token);
@@ -64,26 +64,23 @@ class ProfileViewModel extends ChangeNotifier {
     final history = prefs.getStringList('movie_history') ?? [];
 
     movieHistory = history
-        .map((item) => jsonDecode(item) as Map<String, dynamic>)
-        .toList();
+        .map((item) => jsonDecode(item) as Map<String, dynamic>).toList();
+
     notifyListeners();
   }
 
   Future<void> addMovieToHistory({
-
     required int id,
     required String title,
     required double rating,
     required String image,
   }) async {
-    await History().saveMovieToHistory(
-
+    await History.saveMovieToHistory(
       id: id,
       title: title,
       rating: rating,
       image: image,
     );
-
 
     await getMovieHistory();
   }

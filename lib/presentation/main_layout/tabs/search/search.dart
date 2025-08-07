@@ -4,10 +4,6 @@ import 'package:movie/core/di/di.dart';
 import 'package:movie/core/resources/assets_manger.dart';
 import 'package:movie/core/resources/colors_manger.dart';
 import 'package:movie/core/widget/custom_text_form_filed.dart';
-import 'package:movie/data/apis_service/apis_service.dart';
-import 'package:movie/data/repository_impl/search_repository_impl.dart';
-import 'package:movie/data/source_data_impl/search_data_source_api_impl.dart';
-import 'package:movie/domain/use_cases/search_usecase.dart';
 import 'package:movie/core/movie_item/movie_item.dart';
 import 'package:movie/presentation/view_model/search_view_model.dart';
 import 'package:provider/provider.dart';
@@ -27,15 +23,13 @@ class _SearchState extends State<Search> {
   void initState() {
     searchController = TextEditingController();
     searchViewModel = getIt<SearchViewModel>();
-    // TODO: implement initState
     super.initState();
   }
 
   @override
   void dispose() {
-    // TODO: implement dispose
-    super.dispose();
     searchController.dispose();
+    super.dispose();
   }
 
   @override
@@ -57,21 +51,22 @@ class _SearchState extends State<Search> {
                 ),
                 Expanded(
                   child: Consumer<SearchViewModel>(
-                    builder: (context, search, _) {
-                      if (search.isLoading) {
+                    builder: (context, viewModel, _) {
+                      if (viewModel.isLoading) {
                         return Center(
                             child: CircularProgressIndicator(
-                              color: ColorsManger.white,
-                            ));
-                      } else if (search.messageError.isNotEmpty&&search.movie.isEmpty) {
+                          color: ColorsManger.white,
+                        ));
+                      } else if (viewModel.messageError.isNotEmpty &&
+                          viewModel.movie.isEmpty) {
                         return Center(
                           child: Text(
-                            search.messageError,
+                            viewModel.messageError,
                             style: TextStyle(
                                 color: ColorsManger.white, fontSize: 16.sp),
                           ),
                         );
-                      } else if (search.movie.isEmpty) {
+                      } else if (viewModel.movie.isEmpty) {
                         return Center(
                           child: Column(
                             mainAxisSize: MainAxisSize.min,
@@ -84,9 +79,9 @@ class _SearchState extends State<Search> {
                         );
                       } else {
                         return GridView.builder(
-                          itemCount: search.movie.length,
+                          itemCount: viewModel.movie.length,
                           gridDelegate:
-                          SliverGridDelegateWithFixedCrossAxisCount(
+                              SliverGridDelegateWithFixedCrossAxisCount(
                             crossAxisCount: 2,
                             mainAxisSpacing: 15.h,
                             crossAxisSpacing: 10.w,
@@ -94,7 +89,7 @@ class _SearchState extends State<Search> {
                           ),
                           itemBuilder: (context, index) {
                             return MovieItem(
-                                movieEntity: search.movie[index]);
+                                movieEntity: viewModel.movie[index]);
                           },
                         );
                       }

@@ -31,7 +31,6 @@ class _SignUpState extends State<SignUp> {
 
   @override
   void initState() {
-    // TODO: implement initState
     controllerName = TextEditingController();
     controllerEmail = TextEditingController();
     controllerPassword = TextEditingController();

@@ -15,8 +15,8 @@ class MovieDetailsViewModel extends ChangeNotifier {
   MovieEntity? movieFavouriteData;
 MovieDetailsUseCase movieDetailsUseCase;
 @factoryMethod
-  MovieDetailsViewModel({required this.movieDetailsUseCase});
-  loadMovieDetails(int movieId) async {
+ MovieDetailsViewModel({required this.movieDetailsUseCase});
+  Future<void> loadMovieDetails(int movieId) async {
     isLoading = true;
     var result = await movieDetailsUseCase.getMovieDetails (
        movieId,true,  true);
@@ -35,7 +35,7 @@ MovieDetailsUseCase movieDetailsUseCase;
     );
   }
 
-  loadMovieSuggestions(int movieId) async {
+  Future<void> loadMovieSuggestions(int movieId) async {
     var result = await
     movieDetailsUseCase.getMovieSimilar(movieId);
     result.fold(

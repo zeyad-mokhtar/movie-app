@@ -19,6 +19,7 @@ import '../models/login/user_login_response.dart';
 import '../models/profile/profile_data_model.dart';
 import '../models/register/user_regester_request.dart';
 import '../models/register/user_regester_response.dart';
+
 @singleton
 class ApisService {
   /// Auth
@@ -44,7 +45,7 @@ class ApisService {
         return left(userResponse.message);
       }
     } catch (e) {
-      return left(e.toString());
+      return left(" check network connection");
     }
   }
 
@@ -57,8 +58,6 @@ class ApisService {
       http.Response response = await http.post(url,
           headers: {'Content-Type': 'application/json'},
           body: jsonEncode(loginRequest.toJson()));
-      // log('${response.body}');
-      // log('${response.statusCode}');
       var json = jsonDecode(response.body);
       UserLoginResponse userResponse = UserLoginResponse.fromJson(json);
 
@@ -68,7 +67,7 @@ class ApisService {
         return left(userResponse.message!);
       }
     } catch (e) {
-      return left(e.toString());
+      return left(" check network connection");
     }
   }
 
@@ -87,12 +86,12 @@ class ApisService {
         return left(movieResponse.statusMessage);
       }
     } catch (e) {
-      return left(e.toString());
+      return left(" check network connection");
     }
   }
 
   /// Movie Details
-   Future<Either<String, MovieDetailsModel>> getMovieDetails(
+  Future<Either<String, MovieDetailsModel>> getMovieDetails(
       {required int movieId,
       bool withImage = false,
       bool withCast = false}) async {
@@ -119,8 +118,8 @@ class ApisService {
     return left('Unexpected error occurred');
   }
 
-  /// suggestions
-   Future<Either<String, List<SimilarMovieModel>>> getMovieSimilar(
+  /// similar movie
+  Future<Either<String, List<SimilarMovieModel>>> getMovieSimilar(
       int movieId) async {
     try {
       Uri url = Uri.parse(
@@ -158,13 +157,12 @@ class ApisService {
         return left(movieResponse.statusMessage);
       }
     } catch (e) {
-      return left(e.toString());
+      return left(" check network connection");
     }
   }
 
   /// profile
-   Future<Either<String, ProfileDataModel>> getProfile(
-      String token) async {
+  Future<Either<String, ProfileDataModel>> getProfile(String token) async {
     try {
       Uri url = Uri.parse("https://route-movie-apis.vercel.app/profile");
       var response = await http.get(
@@ -188,7 +186,7 @@ class ApisService {
   }
 
   /// fav Movies
-   Future<Either<String, FavouriteMovieModel>> addMovieToWishList(
+  Future<Either<String, FavouriteMovieModel>> addMovieToWishList(
       String token, FavouriteMovieModel movieRequest) async {
     try {
       Uri url = Uri.parse("https://route-movie-apis.vercel.app/favorites/add");
@@ -221,7 +219,8 @@ class ApisService {
     }
   }
 
-   Future<String> removeMovie(String token, String movieId) async {
+  /// removeMovie
+  Future<String> removeMovie(String token, String movieId) async {
     Uri url = Uri.parse(
         "https://route-movie-apis.vercel.app/favorites/remove/$movieId");
 
@@ -246,7 +245,8 @@ class ApisService {
     }
   }
 
-   Future<bool> isMovieFavorite(String token, String movieId) async {
+  /// isMovieFav
+  Future<bool> isMovieFavorite(String token, String movieId) async {
     final Uri url = Uri.parse(
         'https://route-movie-apis.vercel.app/favorites/is-favorite/$movieId');
 
@@ -270,7 +270,8 @@ class ApisService {
     }
   }
 
-   Future<Either<String, List<FavouriteMovieModel>>> getAllFavouriteMovie(
+  ///getAllFavouriteMovie
+  Future<Either<String, List<FavouriteMovieModel>>> getAllFavouriteMovie(
       String token) async {
     Uri url = Uri.parse("https://route-movie-apis.vercel.app/favorites/all");
     try {
@@ -298,7 +299,8 @@ class ApisService {
     return left('Unexpected error occurred');
   }
 
-   Future<String> deleteAccount(String token) async {
+  /// deleteAccount
+  Future<String> deleteAccount(String token) async {
     Uri url = Uri.parse("https://route-movie-apis.vercel.app/profile");
 
     try {
@@ -318,14 +320,14 @@ class ApisService {
         print("Delete failed: $errorMessage");
         return errorMessage;
       }
-
     } catch (e) {
       print("Exception during delete: $e");
       return "Something went wrong";
     }
   }
 
-   Future<String> updateData(
+  /// update data
+  Future<String> updateData(
       String token, String name, int avatarId, String phone) async {
     Uri url = Uri.parse("https://route-movie-apis.vercel.app/profile");
     try {

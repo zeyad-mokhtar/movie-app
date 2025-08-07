@@ -5,12 +5,12 @@ import 'package:movie/core/resources/routes_manger.dart';
 import 'package:movie/data/models/login/user_login_request.dart';
 import 'package:movie/domain/use_cases/login_usecase.dart';
 
-
+import '../../core/app_preferences/app_preferences.dart';
 
 @injectable
 class LoginViewModel extends ChangeNotifier {
   bool isSecure = true;
-LoginUseCase loginUseCase;
+  LoginUseCase loginUseCase;
   String token = '';
 
   @factoryMethod
@@ -39,7 +39,9 @@ LoginUseCase loginUseCase;
         context,
         message: dialogMessageLogin!,
         posActionTitle: 'oK',
-        posAction: () {
+        posAction: () async {
+          await AppPreferences().setAuthShown();
+
           Navigator.pushReplacementNamed(context, RoutesManger.mainLayOut);
         },
       );

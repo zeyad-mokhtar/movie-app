@@ -4,15 +4,10 @@ import 'package:movie/core/resources/assets_manger.dart';
 import 'package:movie/core/resources/routes_manger.dart';
 import 'package:movie/core/widget/custom_elvated_button.dart';
 import 'package:movie/core/widget/custom_text_form_filed.dart';
-import 'package:movie/data/repository_impl/login_repository.dart';
-import 'package:movie/data/source_data_concrete/auth_source_data_contrect/login_source_data_local.dart';
-import 'package:movie/data/source_data_impl/login_shared_prefs_local_datasource.dart';
-import 'package:movie/data/source_data_impl/login_source_data_api.dart';
-import 'package:movie/data/source_data_impl/login_source_data_impl.dart';
+
 import 'package:movie/presentation/view_model/login_view_model.dart';
 import 'package:provider/provider.dart';
 
-import '../../../data/apis_service/apis_service.dart';
 import '../widget/custom_divider.dart';
 import '../widget/custom_text_button.dart';
 import '../../../data/models/login/user_login_request.dart';
@@ -34,8 +29,6 @@ class _SignInState extends State<SignIn> {
     super.initState();
     controllerEmail = TextEditingController();
     controllerPassword = TextEditingController();
-
-
   }
 
   @override
@@ -78,8 +71,7 @@ class _SignInState extends State<SignIn> {
                           if (value == null || value.isEmpty) {
                             return ' email required';
                           }
-                          String pattern =
-                              r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$';
+                          String pattern = r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$';
                           RegExp regex = RegExp(pattern);
                           if (!regex.hasMatch(value)) {
                             return 'The email is invalid';
@@ -93,6 +85,12 @@ class _SignInState extends State<SignIn> {
                       height: 22.h,
                     ),
                     CustomTextFormFiled(
+                      validate: (value) {
+                        if (value == null || value.isEmpty) {
+                          return 'Password required';
+                        }
+
+                      },
                       controller: controllerPassword,
                       title: 'Password',
                       preffixIcon: Icons.lock,
@@ -116,13 +114,17 @@ class _SignInState extends State<SignIn> {
                     SizedBox(
                       height: 20.h,
                     ),
-                    CustomElvatedButton(title: 'login', onClick: ()  {
-                      if (_formKey.currentState!.validate()) {
-                        UserLoginRequest login = UserLoginRequest(
-                            email: controllerEmail.text, password: controllerPassword.text);
-                        myProvider.signIn(login, context);
-                      }
-                    },),
+                    CustomElvatedButton(
+                      title: 'login',
+                      onClick: () {
+                        if (_formKey.currentState!.validate()) {
+                          UserLoginRequest login = UserLoginRequest(
+                              email: controllerEmail.text,
+                              password: controllerPassword.text);
+                          myProvider.signIn(login, context);
+                        }
+                      },
+                    ),
                     SizedBox(
                       height: 33.h,
                     ),
@@ -135,8 +137,7 @@ class _SignInState extends State<SignIn> {
                         ),
                         CustomTextButton(
                             onClick: () {
-                              Navigator.pushNamed(
-                                  context, RoutesManger.signUp);
+                              Navigator.pushNamed(context, RoutesManger.signUp);
                             },
                             title: 'Create One'),
                       ],
@@ -161,6 +162,4 @@ class _SignInState extends State<SignIn> {
       ),
     );
   }
-
-
 }

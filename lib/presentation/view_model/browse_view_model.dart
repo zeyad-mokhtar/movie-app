@@ -2,10 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:injectable/injectable.dart';
 import 'package:movie/domain/entity/movie_entity.dart';
 import 'package:movie/domain/use_cases/browse_usecase.dart';
+
 @injectable
 class BrowseViewModel extends ChangeNotifier {
   BrowseUseCase browseUseCase;
-@factoryMethod
+
+  @factoryMethod
   BrowseViewModel({required this.browseUseCase});
 
   bool isLoading = false;
@@ -13,7 +15,7 @@ class BrowseViewModel extends ChangeNotifier {
   List<MovieEntity> listMovieOfGenre = [];
   String currentGenre = '';
 
-  loadMovieByGenre(String genre) async {
+  Future<void> loadMovieByGenre(String genre) async {
     if (currentGenre == genre && listMovieOfGenre.isNotEmpty) return;
 
     isLoading = true;
